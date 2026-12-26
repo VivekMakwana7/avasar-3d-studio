@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<link rel="icon" href="data:," />
 <title>Avasar Bunglows — Interactive 3D Home Studio &amp; Renovator</title>
 <style>
   :root {
@@ -185,6 +185,24 @@
   }
   .drawer-header h2 { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; }
   .drawer-header p { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .sheet-handle {
+    display: none;
+    width: 38px; height: 4px; border-radius: 999px;
+    background: rgba(34,28,22,0.22);
+    margin: 8px auto 0; flex-shrink: 0;
+  }
+  .drawer-close {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.85);
+    color: var(--text);
+    width: 30px; height: 30px; border-radius: 50%;
+    font-size: 17px; line-height: 1; font-weight: 500;
+    display: grid; place-items: center;
+    cursor: pointer; flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, transform 0.12s;
+  }
+  .drawer-close:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .drawer-close:active { transform: scale(0.92); }
   .drawer-tabs {
     display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 3px; padding: 8px 10px 6px;
@@ -372,11 +390,66 @@
   .slider-head span:last-child { color: var(--muted); }
 
   @media (max-width: 900px) {
-    .top-bar { flex-wrap: wrap; }
+    .top-bar {
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      left: 10px; right: 10px;
+      flex-wrap: wrap; gap: 7px;
+      justify-content: space-between;
+    }
+    .brand-pill { order: 1; padding: 5px 11px 5px 6px; gap: 7px; }
+    .brand-mark { width: 26px; height: 26px; font-size: 11px; }
+    .brand-text .b-title { font-size: 11.5px; }
     .brand-text .b-sub { display: none; }
-    .studio-drawer { width: min(318px, calc(100vw - 28px)); top: 108px; }
-    .bottom-bar { max-width: calc(100vw - 28px); }
+    .top-actions { order: 2; padding: 3px; gap: 2px; }
+    .icon-btn { font-size: 11px; padding: 6px 9px; }
+    .floor-tabs {
+      order: 3; width: 100%;
+      justify-content: space-between;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding: 3px;
+    }
+    .floor-tabs::-webkit-scrollbar { display: none; }
+    .floor-btn { flex: 1 0 auto; font-size: 11px; padding: 6px 9px; text-align: center; }
+
+    .bottom-bar {
+      left: 10px; right: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      max-width: none;
+      flex-wrap: nowrap;
+      justify-content: center;
+    }
+    .cam-pill {
+      flex-wrap: nowrap;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      max-width: 100%;
+      padding: 4px;
+    }
+    .cam-pill::-webkit-scrollbar { display: none; }
+    .cam-btn { white-space: nowrap; flex: 0 0 auto; padding: 6px 10px; font-size: 11px; }
     .hint-chip { display: none; }
+
+    .sheet-handle { display: block; }
+    .studio-drawer {
+      top: auto;
+      left: 10px; right: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      width: auto;
+      max-height: 52vh;
+      border-radius: 20px;
+      z-index: 25;
+      transition: transform 0.28s cubic-bezier(.22,.9,.32,1), opacity 0.2s;
+    }
+    .studio-drawer.collapsed {
+      transform: translateY(calc(100% + 28px));
+    }
+    .drawer-header { padding: 8px 14px 9px; }
+    .drawer-body { padding: 10px 12px 14px; }
+    .drawer-footer { padding: 9px 12px; }
+    .room-label { padding: 3px 6px; }
+    .room-label .rl-name { font-size: 9px; }
+    .room-label .rl-dim { font-size: 8px; }
+    #toast { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   }
 </style>
 </head>
@@ -423,11 +496,13 @@
 
 <!-- Right Renovation Studio Drawer -->
 <aside class="studio-drawer" id="studio-drawer">
+  <div class="sheet-handle" id="sheet-handle" aria-hidden="true"></div>
   <div class="drawer-header">
     <div>
       <h2>Renovation Studio</h2>
       <p>Modify finishes, furniture, decor &amp; lighting</p>
     </div>
+    <button class="drawer-close" id="btn-close-drawer" type="button" aria-label="Close panel" title="Close">&times;</button>
   </div>
 
   <div class="drawer-tabs">
@@ -2544,6 +2619,7 @@
   // Exterior right wall
   addWallSeg(groundGroup, 20.75, 0.25, 20.75, 11.6, 0.55, wallGF, gfHallMat);
   addWallSeg(groundGroup, 20.75, 15.8, 20.75, 19.0, 0.55, wallGF, gfHallMat);
+  addWallSeg(groundGroup, 20.75, 11.6, 20.75, 15.8, 0.55, wallGF, gfHallMat, { noScale: true }); // window sill lower
   addBox(groundGroup, 0.55, 2.7, 4.2, 20.75, 1.35, 13.7, gfHallMat);
   addWindow(groundGroup, 20.75, 13.7, 4.0, false, 2.7, 3.8, 0.55);
 
@@ -2677,7 +2753,7 @@
   addWallSeg(firstGroup, 7.2, 36.75, 9.75, 36.75, 0.5, wallFF, matFacadeAcc);
   // Side wrap wall Child Bed / Balcony
   addWallSeg(firstGroup, 9.65, 26.5, 9.65, 36.75, 0.45, wallFF, matWallGlobal);
-  addDoor(firstGroup, 9.65, 28.0, 2.6, 0.85, 6.8);
+  addDoor(groundGroup ? firstGroup : firstGroup, 9.65, 28.0, 2.6, 0.85, 6.8);
 
   // Balcony separator wall (between Drg. Hall and Balcony at Z = 31.85)
   addBox(firstGroup, 6.4, 2.2, 0.45, 17.3, 1.1, 31.85, matWallGlobal);
@@ -2819,7 +2895,7 @@
 
   // Toilets & Wash
   makeToiletFixtures(firstGroup, 1.9, 1.7, 0, 5.1, 1.3, 0);
-  makeToiletFixtures(firstGroup, 2.9, 16.5, -Math.PI/2, 0, 0, 0, true); // outside basin already placed
+  makeToiletFixtures(firstGroup, 2.9, 16.5, -Math.PI/2, 9.4, 15.65, 0); // G.Toilet + outside basin already placed
   makeWasher(firstGroup, 14.0, 4.1);
 
   // Balcony Bistro Set
@@ -2928,8 +3004,7 @@
       e.stopPropagation();
       selectRoom(r.id);
       document.querySelector('.dtab[data-tab="room"]').click();
-      document.getElementById('studio-drawer').classList.remove('collapsed');
-      document.getElementById('btn-drawer').classList.add('active');
+      setDrawerOpen(true);
     });
     labelsLayer.appendChild(el);
     labelEls[r.id] = el;
@@ -3349,11 +3424,23 @@
     controls.autoRotateSpeed = 0.9;
     e.currentTarget.classList.toggle('active', state.autoRotate);
   });
-  document.getElementById('btn-drawer').addEventListener('click', e => {
+  function setDrawerOpen(open) {
     const dr = document.getElementById('studio-drawer');
-    const isCollapsed = dr.classList.toggle('collapsed');
-    e.currentTarget.classList.toggle('active', !isCollapsed);
+    const btn = document.getElementById('btn-drawer');
+    dr.classList.toggle('collapsed', !open);
+    btn.classList.toggle('active', open);
+  }
+  document.getElementById('btn-drawer').addEventListener('click', () => {
+    const dr = document.getElementById('studio-drawer');
+    setDrawerOpen(dr.classList.contains('collapsed'));
   });
+  document.getElementById('btn-close-drawer').addEventListener('click', () => setDrawerOpen(false));
+  document.getElementById('sheet-handle').addEventListener('click', () => setDrawerOpen(false));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setDrawerOpen(false);
+  });
+  // Start collapsed on phones/tablets so the 3D house is fully visible on load
+  if (window.innerWidth <= 900) setDrawerOpen(false);
 
   // Decor / Scene switches
   document.querySelectorAll('.switch[data-opt]').forEach(sw => {
