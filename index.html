@@ -487,7 +487,7 @@
     <button class="cam-btn active" data-cam="iso">Isometric</button>
     <button class="cam-btn" data-cam="top">Top Plan</button>
     <button class="cam-btn" data-cam="facade">Facade</button>
-    <button class="cam-btn" data-cam="hall">Hall &amp; Pooja</button>
+    <button class="cam-btn" data-cam="hall">Living Hall</button>
     <button class="cam-btn" data-cam="kitchen">Kitchen</button>
     <button class="cam-btn" data-cam="master">Bedroom</button>
   </div>
@@ -583,8 +583,8 @@
         <button class="switch on" data-opt="flutedTv"></button>
       </div>
       <div class="toggle-row">
-        <span>Modern Mandir / Pooja<small>Backlit arch + warm brass diya glow</small></span>
-        <button class="switch on" data-opt="poojaUpgrade"></button>
+        <span>Planned FF Modular Kitchen<small>Toggle empty room vs. L-shaped kitchen</small></span>
+        <button class="switch on" data-opt="ffKitchenBuild"></button>
       </div>
       <div class="toggle-row">
         <span>Wall LED Cove Accent<small>Subtle warm ceiling strip lighting</small></span>
@@ -629,8 +629,12 @@
       </div>
 
       <div>
-        <div class="slider-head"><span>Cutaway Wall Height</span><span id="wall-h-val">8.2 ft</span></div>
-        <input type="range" id="wall-height" min="3.2" max="9.6" step="0.2" value="8.2" />
+        <div class="slider-head"><span>Ground Floor Height</span><span id="wall-hgf-val">10.0 ft</span></div>
+        <input type="range" id="wall-height-gf" min="3.5" max="11.5" step="0.5" value="10.0" />
+      </div>
+      <div>
+        <div class="slider-head"><span>First Floor Height</span><span id="wall-hff-val">9.0 ft</span></div>
+        <input type="range" id="wall-height-ff" min="3.5" max="10.5" step="0.5" value="9.0" />
       </div>
 
       <div>
@@ -661,8 +665,8 @@
       <div class="room-meta" style="background:rgba(34,28,22,0.05);color:var(--muted)">
         <strong style="color:var(--text)">Plot Reference</strong><br>
         Avasar Bunglows · 21'-0" × 37'-0" (777 sq ft)<br>
-        GF: Parking + Extended Hall + 1BHK + Kitchen (No GF Toilet)<br>
-        FF: Balcony + 2BHK + Kitchen + Pooja<br>
+        GF (10'-0"): Parking + Extended Hall + 1BHK + Kitchen<br>
+        FF (9'-0"): Balcony + 2BHK + TV Partition + Planned Kitchen<br>
         <span style="font-size:10px">Verify site beams, columns &amp; ceiling height before carpentry.</span>
       </div>
     </div>
@@ -1874,8 +1878,8 @@
     // FIRST FLOOR (slabs meet wall centerlines — zero exposed concrete seams)
     { id:'ff_balcony', floor:'first',  name:'Balcony',     dim:`11'7½" × 5'0"`,  x:9.65, z:31.85, w:11.1, d:4.85, wallRole:'exterior', lx:15.1, lz:34.3, note:'Cantilevered front balcony with glass railing & wood soffit.' },
     { id:'ff_child',   floor:'first',  name:'Child Bed',   dim:`9'0" × 10'0"`,   x:0.25, z:26.5,  w:9.4,  d:10.25, wallRole:'child',   lx:5.0, lz:31.5, note:'Front-left bedroom over parking; wardrobe backs the staircase.' },
-    { id:'ff_hall',    floor:'first',  name:'Drg. Hall',   dim:`10'10½" × 13'10½"`, x:9.65, z:18.05, w:11.1, d:13.8, wallRole:'hall',  lx:15.2, lz:25.2, note:'Spacious center hall linking balcony, Pooja, kitchen & bedrooms.' },
-    { id:'ff_kitchen', floor:'first',  name:'Kitchen + Pooja', dim:`8'7½" × 11'7½"`, x:11.75, z:6.25, w:9.0, d:11.8, wallRole:'kitchen', lx:16.2, lz:12.3, note:'L-shaped modular counter with dedicated Pooja nook facing the hall.' },
+    { id:'ff_hall',    floor:'first',  name:'Drg. Hall',   dim:`10'10½" × 13'10½"`, x:9.65, z:18.05, w:11.1, d:13.8, wallRole:'hall',  lx:15.2, lz:25.6, note:'9 ft ceiling. Sofa faces the dark-brown TV partition separating hall and kitchen (matching site photo).' },
+    { id:'ff_kitchen', floor:'first',  name:'Kitchen (Planned)', dim:`8'7½" × 11'7½"`, x:11.75, z:6.25, w:9.0, d:11.8, wallRole:'kitchen', lx:16.2, lz:12.3, note:'Wash door on LEFT, window on RIGHT, solid right wall. Toggle Planned FF Modular Kitchen in Decor tab.' },
     { id:'ff_gtoilet', floor:'first',  name:'G. Toilet',   dim:`6'6" × 3'6"`,    x:1.25, z:14.75, w:6.85, d:4.0,  wallRole:'bath',     lx:4.8, lz:16.8, note:'General toilet above stairs with washbasin niche beside door.' },
     { id:'ff_master',  floor:'first',  name:'Master Bed',  dim:`11'3" × 10'0"`,  x:0.25, z:4.35,  w:11.5, d:10.4, wallRole:'master',   lx:6.1, lz:9.5,  note:'Wardrobe on left wall, opens to rear Open Terrace & A.Toilet.' },
     { id:'ff_atoilet', floor:'first',  name:'A. Toilet',   dim:`6'0" × 3'11¼"`,  x:0.25, z:0.25,  w:6.4,  d:4.1,  wallRole:'bath',     lx:3.5, lz:2.5,  note:'Attached master bathroom with WC, shower & vanity sink.' },
@@ -1899,13 +1903,14 @@
     facadeAccent: '#46372d',
     carColor: '#d8dadd',
     mood: 'day',             // day | golden | evening
-    wallHeight: 8.2,
-    floorGap: 13.0,
+    wallHeightGF: 10.0,
+    wallHeightFF: 9.0,
+    floorGap: 14.0,
     showLabels: true,
     autoRotate: false,
     opts: {
       flutedTv: true,
-      poojaUpgrade: true,
+      ffKitchenBuild: true,
       coveGlow: true,
       diningTable: false,
       balconySet: true,
@@ -2228,14 +2233,17 @@
   const clickableMeshes = []; // floor meshes for raycasting
 
   const optGroups = {
-    flutedTv: [], poojaUpgrade: [], coveGlow: [], diningTable: [],
+    flutedTv: [], ffKitchenBuild: [], coveGlow: [], diningTable: [],
     balconySet: [], plantsRugs: [], wallDecor: [], showCar: [],
     showRoof: [], showGate: [], showSurround: [], showFurniture: []
   };
 
   function registerOpt(key, obj) { if (optGroups[key]) optGroups[key].push(obj); return obj; }
-  function trackWall(mesh, h, yBottom) {
-    wallScalable.push({ mesh, h, yBottom });
+  function getFloorTag(parent) {
+    return parent === firstGroup ? 'first' : 'ground';
+  }
+  function trackWall(mesh, h, yBottom, floorTag) {
+    wallScalable.push({ mesh, h, yBottom, floor: floorTag || 'ground' });
     return mesh;
   }
 
@@ -2246,7 +2254,7 @@
     m.castShadow = opts.cast !== false;
     m.receiveShadow = opts.recv !== false;
     parent.add(m);
-    if (opts.wallScale) trackWall(m, h, y - h/2);
+    if (opts.wallScale) trackWall(m, h, y - h/2, opts.floorTag || getFloorTag(parent));
     return m;
   }
 
@@ -2267,6 +2275,7 @@
       cap.userData.parentWall = m;
       cap.userData.baseH = h;
       cap.userData.yBottom = yBase;
+      cap.userData.floor = getFloorTag(parent);
     }
     return m;
   }
@@ -2316,14 +2325,14 @@
       // Solid wall lintel header above doorway (tracks wall-height slider cleanly)
       const headH = Math.max(0.2, wallH - doorH);
       const head = addBox(parent, len, headH, thick, cx, doorH + headH/2, cz, matWall, { cast: true });
-      head.userData.isHeader = true; head.userData.doorH = doorH;
+      head.userData.isHeader = true; head.userData.doorH = doorH; head.userData.floor = getFloorTag(parent);
     } else {
       addBox(parent, thick + 0.08, doorH, jambT, cx, doorH/2, sz + jambT/2, frameMat);
       addBox(parent, thick + 0.08, doorH, jambT, cx, doorH/2, sz + len - jambT/2, frameMat);
       addBox(parent, thick + 0.08, 0.14, len, cx, doorH - 0.07, cz, frameMat);
       const headH = Math.max(0.2, wallH - doorH);
       const head = addBox(parent, thick, headH, len, cx, doorH + headH/2, cz, matWall, { cast: true });
-      head.userData.isHeader = true; head.userData.doorH = doorH;
+      head.userData.isHeader = true; head.userData.doorH = doorH; head.userData.floor = getFloorTag(parent);
     }
     // Door leaf positioned cleanly inside opening
     const leafW = Math.max(0.6, len - jambT * 2);
@@ -2514,7 +2523,7 @@
     registerOpt('showFurniture', g);
   }
 
-  function makeStaircase(parent, x, z, w, d) {
+  function makeStaircase(parent, x, z, w, d, totalH = 10.0) {
     const g = new THREE.Group();
     g.position.set(x, 0, z);
     const matStep = new THREE.MeshStandardMaterial({ color: 0xe3dcd0, roughness: 0.72 });
@@ -2522,16 +2531,16 @@
     // Dog-leg U-shaped stair: lower flight (front, right->left), left landing, upper flight (rear, left->right)
     const steps1 = 7, run1 = (w - 2.4) / steps1;
     for (let i = 0; i < steps1; i++) {
-      const h = (i + 1) * 0.65;
+      const h = (i + 1) * (totalH / 14);
       addBox(g, run1 + 0.02, h, 2.65, w - (i + 0.5)*run1, h/2, d - 1.325, i % 2 === 0 ? matStep : matRise);
     }
     // Left half-landing solid base
-    const lh = steps1 * 0.65;
+    const lh = steps1 * (totalH / 14);
     addBox(g, 2.4, lh, d, 1.2, lh/2, d/2, matStep);
     // Upper flight (rear side, left->right) with enclosed angled base blocks
     const steps2 = 7;
     for (let i = 0; i < steps2; i++) {
-      const h = lh + (i + 1) * 0.65;
+      const h = lh + (i + 1) * (totalH / 14);
       addBox(g, run1 + 0.02, h, 2.65, 2.4 + (i + 0.5)*run1, h/2, 1.325, i % 2 === 0 ? matStep : matRise);
     }
     // Slender stainless steel rail & tinted glass divider along center stair well
@@ -2651,7 +2660,7 @@
   ROOMS.filter(r => r.floor === 'ground').forEach(r => createRoomFloor(groundGroup, r));
 
   // Ground Floor Walls
-  const wallGF = state.wallHeight;
+  const wallGF = state.wallHeightGF;
   const gfHallMat = matWallGlobal;
   // Exterior rear wall (Z = 0.25)
   addWallSeg(groundGroup, 0.25, 0.25, 20.75, 0.25, 0.55, wallGF, gfHallMat);
@@ -2681,7 +2690,7 @@
   addWallSeg(groundGroup, 14.8, 4.28, 20.75, 4.28, 0.4, wallGF, gfHallMat);
 
   // Staircase Ground Floor
-  makeStaircase(groundGroup, 0.5, 19.25, 9.2, 7.2);
+  makeStaircase(groundGroup, 0.5, 19.25, 9.2, 7.2, 10.0);
 
   // Ground Floor Compound Walls & Front Gate (matching photo-5.jpg!)
   const gfGateGrp = new THREE.Group();
@@ -2768,17 +2777,14 @@
   // Floors for First Floor rooms
   ROOMS.filter(r => r.floor === 'first').forEach(r => createRoomFloor(firstGroup, r));
 
-  const wallFF = state.wallHeight;
+  const wallFF = state.wallHeightFF;
   // Exterior walls First Floor
   // Rear wall (A.Toilet + Open Terrace notch)
   addWallSeg(firstGroup, 0.25, 0.25, 11.9, 0.25, 0.5, wallFF, matWallGlobal);
   // Wash rear & right wall
   addWallSeg(firstGroup, 11.88, 2.0, 20.75, 2.0, 0.5, wallFF, matWallGlobal);
-  addWallSeg(firstGroup, 20.75, 2.0, 20.75, 9.6, 0.5, wallFF, matWallGlobal);
-  // Kitchen window on right wall
-  addBox(firstGroup, 0.5, 3.0, 3.6, 20.75, 1.5, 11.4, matWallGlobal);
-  addWindow(firstGroup, 20.75, 11.4, 3.4, false, 3.0, 3.5, 0.5);
-  addWallSeg(firstGroup, 20.75, 13.2, 20.75, 22.8, 0.5, wallFF, matWallGlobal);
+  // Right outer wall of Wash + Kitchen is SOLID (confirmed by site photo-2.jpg!)
+  addWallSeg(firstGroup, 20.75, 2.0, 20.75, 22.8, 0.5, wallFF, matWallGlobal);
   // Drg. Hall large window on right wall
   addBox(firstGroup, 0.5, 2.5, 4.6, 20.75, 1.25, 25.1, matWallGlobal);
   addWindow(firstGroup, 20.75, 25.1, 4.4, false, 2.5, 4.1, 0.5);
@@ -2812,7 +2818,7 @@
   addBox(firstGroup, 11.1, 0.35, 0.35, 15.1, 0.3, 36.65, matFacadeAcc);
   addBox(firstGroup, 10.8, 3.0, 0.14, 15.1, 1.9, 36.65, matGlass, { cast: false });
   addBox(firstGroup, 11.1, 0.14, 0.18, 15.1, 3.45, 36.65, matMetal);
-  addBox(firstGroup, 0.45, wallFF, 4.9, 20.75, wallFF/2, 34.4, matFacadeAcc);
+  addBox(firstGroup, 0.45, wallFF, 4.9, 20.75, wallFF/2, 34.4, matFacadeAcc, { wallScale: true, floorTag: 'first' });
 
   // Interior walls First Floor
   // A.Toilet + Open Terrace divider from Master Bed — properly split framed door!
@@ -2848,86 +2854,102 @@
   ffPassageFloor.receiveShadow = true;
   firstGroup.add(ffPassageFloor);
 
-  // Wash / Kitchen divider with framed doorway opening INWARD into Wash
-  addWallSeg(firstGroup, 11.75, 6.25, 17.65, 6.25, 0.4, wallFF, matWallGlobal);
-  addFramedDoor(firstGroup, 17.65, 6.25, 20.25, 6.25, 0.4, wallFF, matWallGlobal, { h: 6.8, hingeEnd: false, swing: 0.9 });
-  addWallSeg(firstGroup, 20.25, 6.25, 20.75, 6.25, 0.4, wallFF, matWallGlobal);
+  // Wash / Kitchen divider matching site photo-2.jpg: Wash door on LEFT, sliding window on RIGHT!
+  addWallSeg(firstGroup, 11.75, 6.25, 12.15, 6.25, 0.4, wallFF, matWallGlobal);
+  addFramedDoor(firstGroup, 12.15, 6.25, 14.85, 6.25, 0.4, wallFF, matWallGlobal, { h: 6.8, hingeEnd: false, swing: 1.05 });
+  addWallSeg(firstGroup, 14.85, 6.25, 16.0, 6.25, 0.4, wallFF, matWallGlobal);
+  // Sliding window sill + header on right half of Wash wall
+  addBox(firstGroup, 3.5, 3.3, 0.4, 17.75, 1.65, 6.25, matWallGlobal);
+  addWindow(firstGroup, 17.75, 6.25, 3.4, true, 3.3, 3.3, 0.4);
+  const wWinHead = addBox(firstGroup, 3.5, wallFF - 6.6, 0.4, 17.75, 6.6 + (wallFF - 6.6)/2, 6.25, matWallGlobal);
+  wWinHead.userData.isHeader = true; wWinHead.userData.doorH = 6.6; wWinHead.userData.floor = 'first';
+  addWallSeg(firstGroup, 19.5, 6.25, 20.75, 6.25, 0.4, wallFF, matWallGlobal);
 
   // Staircase First Floor
-  makeStaircase(firstGroup, 0.5, 19.1, 9.2, 7.2);
+  makeStaircase(firstGroup, 0.5, 19.1, 9.2, 7.2, 9.0);
   // Child Bed top wall (backing staircase)
   addWallSeg(firstGroup, 0.5, 26.5, 9.65, 26.5, 0.45, wallFF, matWallGlobal);
 
-  // First Floor Kitchen L-Shaped Modular Counter
+  // First Floor Planned L-Shaped Modular Kitchen (matches site photo-2.jpg: solid right wall + sink under rear window!)
   const ffKitGrp = new THREE.Group();
-  // Right arm along X = 19.5
-  addBox(ffKitGrp, 2.0, 2.7, 9.8, 19.5, 1.35, 12.2, matKitchenCab);
-  addBox(ffKitGrp, 2.15, 0.16, 9.9, 19.45, 2.78, 12.2, matKitchenTop);
-  // Top arm along Z = 7.4 (Wash wall)
-  addBox(ffKitGrp, 6.8, 2.7, 2.0, 16.0, 1.35, 7.45, matKitchenCab);
-  addBox(ffKitGrp, 6.9, 0.16, 2.15, 16.0, 2.78, 7.45, matKitchenTop);
-  // Sink on top arm
-  addBox(ffKitGrp, 1.9, 0.08, 1.25, 15.6, 2.88, 7.45, matMetal, { cast: false });
-  // 4-burner hob on right arm
-  addBox(ffKitGrp, 1.35, 0.08, 2.1, 19.5, 2.88, 11.4, matAppliance, { cast: false });
+  // Right arm along SOLID right wall (X = 19.5, Z = 7.4..16.2)
+  addBox(ffKitGrp, 2.0, 2.7, 9.2, 19.5, 1.35, 11.8, matKitchenCab);
+  addBox(ffKitGrp, 2.15, 0.16, 9.3, 19.45, 2.78, 11.8, matKitchenTop);
+  // Top arm along rear wall under sliding window (stops cleanly before Wash doorway!)
+  addBox(ffKitGrp, 5.4, 2.7, 2.0, 17.8, 1.35, 7.45, matKitchenCab);
+  addBox(ffKitGrp, 5.5, 0.16, 2.15, 17.8, 2.78, 7.45, matKitchenTop);
+  // Sink right beneath rear sliding window
+  addBox(ffKitGrp, 1.9, 0.08, 1.25, 17.7, 2.88, 7.45, matMetal, { cast: false });
+  // 4-burner hob on solid right wall
+  addBox(ffKitGrp, 1.35, 0.08, 2.1, 19.5, 2.88, 12.1, matAppliance, { cast: false });
   [[-0.28,-0.45],[0.28,-0.45],[-0.28,0.45],[0.28,0.45]].forEach(([bx,bz]) => {
     const b = new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.06,12), matMetal);
-    b.position.set(19.5+bx, 2.94, 11.4+bz); ffKitGrp.add(b);
+    b.position.set(19.5+bx, 2.94, 12.1+bz); ffKitGrp.add(b);
   });
-  // Chimney + overhead wall cabinets
-  addBox(ffKitGrp, 1.35, 0.85, 2.2, 19.8, 5.4, 11.4, matAppliance);
-  addBox(ffKitGrp, 0.72, 2.1, 0.72, 20.0, 6.9, 11.4, matAppliance);
-  addBox(ffKitGrp, 1.15, 2.0, 3.8, 19.9, 6.1, 15.2, matKitchenCab);
-  addBox(ffKitGrp, 4.2, 2.0, 1.15, 15.6, 6.1, 7.05, matKitchenCab);
-  // Fridge
-  addBox(ffKitGrp, 2.1, 5.8, 2.2, 13.0, 2.9, 10.2, matMetal);
+  // Chimney + overhead wall cabinets on solid right wall
+  addBox(ffKitGrp, 1.35, 0.85, 2.2, 19.8, 5.4, 12.1, matAppliance);
+  addBox(ffKitGrp, 0.72, 2.2, 0.72, 20.0, 7.0, 12.1, matAppliance);
+  addBox(ffKitGrp, 1.15, 2.0, 2.8, 19.9, 6.1, 9.2, matKitchenCab);
+  addBox(ffKitGrp, 1.15, 2.0, 2.8, 19.9, 6.1, 14.9, matKitchenCab);
+  // Tall fridge tucked neatly behind right side of TV partition wall (hidden from hall!)
+  addBox(ffKitGrp, 2.0, 5.8, 2.1, 19.5, 2.9, 17.15, matMetal);
   firstGroup.add(ffKitGrp);
+  registerOpt('ffKitchenBuild', ffKitGrp);
   registerOpt('showFurniture', ffKitGrp);
 
-  // POOJA NOOK (signature Avasar Bunglows element facing Drg. Hall!)
-  const poojaWall = addWallSeg(firstGroup, 14.3, 18.05, 20.5, 18.05, 0.42, wallFF, matWallGlobal);
-  const poojaBase = new THREE.Group();
-  poojaBase.position.set(17.1, 0, 19.05);
-  addBox(poojaBase, 3.6, 2.1, 1.6, 0, 1.05, 0, matWood);
-  addBox(poojaBase, 3.7, 0.14, 1.7, 0, 2.17, 0, matWhiteCer);
-  // Backlit upgraded Mandir arch (toggleable)
-  const poojaUp = new THREE.Group();
-  addBox(poojaUp, 3.6, 5.2, 0.18, 0, 4.8, -0.7, matWoodDark);
-  addBox(poojaUp, 2.7, 4.0, 0.12, 0, 4.4, -0.58, matPoojaGlow, { cast: false });
-  // Brass bells & carved arch rim
-  addBox(poojaUp, 0.2, 4.5, 0.28, -1.5, 4.5, -0.54, matBrass);
-  addBox(poojaUp, 0.2, 4.5, 0.28,  1.5, 4.5, -0.54, matBrass);
-  addBox(poojaUp, 3.3, 0.22, 0.34, 0, 6.8, -0.54, matBrass);
-  // Tiny brass diya + kalash
-  const diya = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.16, 0.22, 12), matBrass);
-  diya.position.set(0, 2.35, 0.18); poojaUp.add(diya);
-  const flame = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), matPoojaGlow);
-  flame.position.set(0, 2.6, 0.18); poojaUp.add(flame);
-  addWarmLight(poojaUp, 0, 4.2, 0.3, 10, 0.7);
-  poojaBase.add(poojaUp);
-  registerOpt('poojaUpgrade', poojaUp);
-  firstGroup.add(poojaBase);
-  registerOpt('showFurniture', poojaBase);
+  // HALL -> KITCHEN PORTAL FRAME + HALF-HEIGHT TV PARTITION (exact match to site photo-1.jpg!)
+  // Wide dark-brown portal framing open walkway (left) + TV partition (right)
+  addBox(firstGroup, 0.34, 8.2, 0.56, 11.78, 4.1, 18.05, matWoodDark); // left portal post
+  addBox(firstGroup, 0.34, 8.2, 0.56, 20.42, 4.1, 18.05, matWoodDark); // right portal post
+  addBox(firstGroup, 8.98, 0.36, 0.56, 16.1, 8.15, 18.05, matWoodDark); // top portal beam
 
-  // First Floor Drawing Hall Furniture
-  makeSofa(firstGroup, 19.0, 25.4, 6.8, 2.25, -Math.PI/2, true);
-  makeSofa(firstGroup, 15.8, 30.2, 4.2, 2.15, Math.PI, true);
-  makeCoffeeTable(firstGroup, 15.8, 26.2, 3.0, 1.85);
-  const ffRug = addBox(firstGroup, 6.6, 0.05, 6.8, 16.0, 0.21, 26.3, matRug, { cast: false });
+  // Half-height dark-brown wood partition wall (right half, open above to 9 ft ceiling!)
+  addBox(firstGroup, 5.75, 6.4, 0.34, 17.48, 3.2, 18.05, matWoodDark);
+  // Optional fluted wood slat overlay (toggles with Fluted Wood TV Wall)
+  const ffSlatGrp = new THREE.Group();
+  for (let sx = 14.85; sx <= 20.1; sx += 0.34) {
+    addBox(ffSlatGrp, 0.14, 6.2, 0.08, sx, 3.2, 18.25, matWood, { cast: false });
+  }
+  addBox(ffSlatGrp, 5.65, 0.1, 0.1, 17.48, 6.4, 18.28, matCoveStrip, { cast: false });
+  firstGroup.add(ffSlatGrp);
+  registerOpt('flutedTv', ffSlatGrp);
+
+  // TV screen + floating white trophy shelf + white/brown 2-drawer console (matching site photo-1.jpg!)
+  const ffTvGrp = new THREE.Group();
+  addBox(ffTvGrp, 4.4, 2.55, 0.14, 17.45, 3.85, 18.36, matScreen);
+  // Floating white top shelf
+  addBox(ffTvGrp, 4.9, 0.16, 0.72, 17.45, 5.65, 18.58, matWhiteCer);
+  // Small decorative trophies/figurine on shelf
+  addBox(ffTvGrp, 0.32, 0.55, 0.22, 16.0, 6.0, 18.55, matBrass, { cast: false });
+  addBox(ffTvGrp, 0.28, 0.42, 0.22, 17.1, 5.93, 18.55, matWood, { cast: false });
+  addBox(ffTvGrp, 0.35, 0.75, 0.3, 19.65, 6.8, 18.25, matWhiteCer, { cast: false });
+  // White & dark-brown TV console below
+  addBox(ffTvGrp, 4.8, 1.35, 1.25, 17.45, 0.68, 18.92, matWhiteCer);
+  addBox(ffTvGrp, 2.1, 0.55, 0.08, 16.3, 0.85, 19.56, matWoodDark, { cast: false });
+  addBox(ffTvGrp, 2.1, 0.55, 0.08, 18.6, 0.85, 19.56, matWoodDark, { cast: false });
+  addWarmLight(ffTvGrp, 17.45, 5.2, 19.2, 10, 0.4);
+  firstGroup.add(ffTvGrp);
+  registerOpt('showFurniture', ffTvGrp);
+
+  // First Floor Drawing Hall Seating — Main sofa faces the TV partition straight ahead!
+  makeSofa(firstGroup, 17.3, 30.0, 6.0, 2.15, Math.PI, true);
+  makeSofa(firstGroup, 19.0, 24.4, 5.0, 2.1, -Math.PI/2, true);
+  makeCoffeeTable(firstGroup, 16.4, 25.4, 3.1, 1.8);
+  const ffRug = addBox(firstGroup, 6.0, 0.05, 6.4, 16.5, 0.21, 25.4, matRug, { cast: false });
   registerOpt('plantsRugs', ffRug);
-  // TV Unit along staircase wall facing sofa
-  makeTvUnit(firstGroup, 10.15, 25.4, 5.2, Math.PI/2);
+  // Old TV wall on staircase side now hosts clean framed wall art!
+  makeArtFrame(firstGroup, 9.92, 4.7, 24.0, 2.8, 2.0, Math.PI/2, 0xb88664);
 
-  // Optional 4-Seater Compact Dining Table (First Floor Hall transition)
+  // Optional 4-Seater Compact Dining Table (tucked neatly along staircase side, clear of TV & walkway!)
   const diningGrp = new THREE.Group();
-  diningGrp.position.set(14.5, 0, 21.0);
-  addBox(diningGrp, 4.2, 0.18, 2.6, 0, 2.45, 0, matKitchenTop);
-  [[-1.8,-1.0],[1.8,-1.0],[-1.8,1.0],[1.8,1.0]].forEach(([lx,lz]) => {
+  diningGrp.position.set(12.2, 0, 23.8);
+  addBox(diningGrp, 2.6, 0.18, 4.2, 0, 2.45, 0, matKitchenTop);
+  [[-1.0,-1.8],[1.0,-1.8],[-1.0,1.8],[1.0,1.8]].forEach(([lx,lz]) => {
     addBox(diningGrp, 0.18, 2.4, 0.18, lx, 1.2, lz, matWoodDark);
   });
-  [[-1.0,-1.8],[1.0,-1.8],[-1.0,1.8],[1.0,1.8]].forEach(([cx,cz]) => {
-    addBox(diningGrp, 1.35, 0.16, 1.35, cx, 1.45, cz, matSofa);
-    addBox(diningGrp, 1.35, 1.35, 0.16, cx, 2.1, cz > 0 ? cz+0.6 : cz-0.6, matWood);
+  [[-1.6,-1.0],[-1.6,1.0],[1.6,-1.0],[1.6,1.0]].forEach(([cx,cz]) => {
+    addBox(diningGrp, 1.25, 0.16, 1.25, cx, 1.45, cz, matSofa);
+    addBox(diningGrp, 0.16, 1.35, 1.25, cx > 0 ? cx+0.55 : cx-0.55, 2.1, cz, matWood);
   });
   firstGroup.add(diningGrp);
   registerOpt('diningTable', diningGrp);
@@ -2955,7 +2977,7 @@
   // Toilets & Wash
   makeToiletFixtures(firstGroup, 1.9, 1.7, 0, 5.1, 1.3, 0);
   makeToiletFixtures(firstGroup, 2.9, 16.5, -Math.PI/2, 0, 0, 0, true); // outside basin already placed
-  makeWasher(firstGroup, 14.0, 4.1);
+  makeWasher(firstGroup, 18.8, 3.8);
 
   // Balcony Bistro Set
   const balGrp = new THREE.Group();
@@ -2997,7 +3019,7 @@
   // 7. ROOF / MODERN FACADE SHELL (FULL G+1 VIEW, matching photo-5.jpg!)
   // =========================================================================
   const roofGroup = new THREE.Group();
-  const rBaseY = 9.95;
+  const rBaseY = 9.0; // sits right on top of 9'-0" First Floor!
   // Main roof slab
   addBox(roofGroup, 21.4, 0.65, 36.8, 10.5, rBaseY, 18.8, matFacadeWht);
   // Dark brown / charcoal projecting balcony & facade hood
@@ -3108,8 +3130,9 @@
 
     groundGroup.position.y = 0;
     if (mode === 'first')    firstGroup.position.y = 0;
-    if (mode === 'duplex')   firstGroup.position.y = 9.95;
+    if (mode === 'duplex')   firstGroup.position.y = state.wallHeightGF;
     if (mode === 'exploded') firstGroup.position.y = state.floorGap;
+    roofGroup.position.y = state.wallHeightFF - 9.0;
 
     // Ensure roof only displays cleanly on duplex/exploded when enabled
     optGroups.showRoof.forEach(o => { o.visible = state.opts.showRoof && (mode === 'duplex' || mode === 'exploded'); });
@@ -3159,7 +3182,7 @@
       const pf = r.floor === 'ground' ? groundGroup : firstGroup;
       if (!pf.visible) return;
       const y = pf.position.y;
-      const h = state.wallHeight - 0.1;
+      const h = (r.floor === 'first' ? state.wallHeightFF : state.wallHeightGF) - 0.1;
       const mat = new THREE.MeshStandardMaterial({ color: hex, roughness: 0.88, transparent: true, opacity: 0.92 });
       const add = (w, d, cx, cz) => {
         const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -3174,16 +3197,18 @@
   }
 
   function updateWallHeights() {
-    const h = state.wallHeight;
     wallScalable.forEach(item => {
+      const h = item.floor === 'first' ? state.wallHeightFF : state.wallHeightGF;
       const factor = h / item.h;
       item.mesh.scale.y = factor;
       item.mesh.position.y = item.yBottom + h/2;
     });
     scene.traverse(obj => {
       if (obj.userData && obj.userData.isCap) {
+        const h = obj.userData.floor === 'first' ? state.wallHeightFF : state.wallHeightGF;
         obj.position.y = obj.userData.yBottom + h + 0.07;
       } else if (obj.userData && obj.userData.isHeader) {
+        const h = obj.userData.floor === 'first' ? state.wallHeightFF : state.wallHeightGF;
         const dh = obj.userData.doorH || 6.8;
         if (h <= dh + 0.05) {
           obj.visible = false;
@@ -3195,6 +3220,8 @@
         }
       }
     });
+    roofGroup.position.y = state.wallHeightFF - 9.0;
+    if (state.floorMode === 'duplex') firstGroup.position.y = state.wallHeightGF;
     updateRoomAccentLiners();
   }
 
@@ -3249,14 +3276,14 @@
   // Smooth Camera Transitions
   let camAnim = null;
   function goCam(preset) {
-    const yOff = state.floorMode === 'duplex' ? 9.95 : state.floorMode === 'exploded' ? state.floorGap : 0;
+    const yOff = state.floorMode === 'duplex' ? state.wallHeightGF : state.floorMode === 'exploded' ? state.floorGap : 0;
     const midY = state.floorMode === 'duplex' ? 9.0 : state.floorMode === 'exploded' ? state.floorGap/2 + 3 : 3.5;
     const presets = {
       iso:     { pos: [44, 34 + midY*0.6, 58], target: [10.5, midY, 19.5] },
       top:     { pos: [10.5, 62 + midY, 20.5], target: [10.5, midY, 18.8] },
       facade:  { pos: [11.5, 11 + midY*0.4, 72], target: [10.5, midY + 2.5, 22.0] },
-      hall:    { pos: [26, yOff + 14, 36], target: [15.5, yOff + 3.0, 22.5] },
-      kitchen: { pos: [8.5, yOff + 15, 23.5], target: [16.5, yOff + 2.8, 12.2] },
+      hall:    { pos: [15.2, yOff + 6.2, 31.2], target: [16.8, yOff + 3.6, 17.8] },
+      kitchen: { pos: [13.8, yOff + 11.5, 19.8], target: [17.4, yOff + 2.6, 9.2] },
       master:  { pos: [16.5, yOff + 15, 16.5], target: [5.5, yOff + 2.4, 9.0] },
     };
     if (state.floorMode === 'ground' && preset === 'hall') {
@@ -3531,9 +3558,14 @@
   });
 
   // Sliders
-  document.getElementById('wall-height').addEventListener('input', e => {
-    state.wallHeight = parseFloat(e.target.value);
-    document.getElementById('wall-h-val').textContent = state.wallHeight.toFixed(1) + ' ft';
+  document.getElementById('wall-height-gf').addEventListener('input', e => {
+    state.wallHeightGF = parseFloat(e.target.value);
+    document.getElementById('wall-hgf-val').textContent = state.wallHeightGF.toFixed(1) + ' ft';
+    updateWallHeights();
+  });
+  document.getElementById('wall-height-ff').addEventListener('input', e => {
+    state.wallHeightFF = parseFloat(e.target.value);
+    document.getElementById('wall-hff-val').textContent = state.wallHeightFF.toFixed(1) + ' ft';
     updateWallHeights();
   });
   document.getElementById('floor-gap').addEventListener('input', e => {
@@ -3546,9 +3578,12 @@
   document.getElementById('btn-reset').addEventListener('click', () => {
     applyTheme('brochure', true);
     state.mood = 'day';
-    state.wallHeight = 8.2;
-    document.getElementById('wall-height').value = 8.2;
-    document.getElementById('wall-h-val').textContent = '8.2 ft';
+    state.wallHeightGF = 10.0;
+    state.wallHeightFF = 9.0;
+    document.getElementById('wall-height-gf').value = 10.0;
+    document.getElementById('wall-hgf-val').textContent = '10.0 ft';
+    document.getElementById('wall-height-ff').value = 9.0;
+    document.getElementById('wall-hff-val').textContent = '9.0 ft';
     document.querySelectorAll('#mood-seg button').forEach(x => x.classList.toggle('active', x.dataset.mood === 'day'));
     updateWallHeights();
     updateMood();
@@ -3570,7 +3605,7 @@
       .filter(([k,v]) => v && !['showCar','showRoof','showGate','showSurround','showFurniture'].includes(k))
       .map(([k]) => k).join(', ');
     const summary = [
-      `Avasar Bunglows (21'×37' G+1) Renovation Spec`,
+      `Avasar Bunglows (21'×37' G+1 · GF ${state.wallHeightGF}' / FF ${state.wallHeightFF}') Renovation Spec`,
       `Theme: ${themeName} | Lighting: ${state.mood}`,
       `Global Walls: ${state.wallGlobal} | Wood/Wardrobe: ${state.woodColor}`,
       `Sofa: ${state.sofaColor} | Master Bed: ${state.bedColor} | Child Bed: ${state.childBedColor}`,
