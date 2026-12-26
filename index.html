@@ -1864,23 +1864,23 @@
   // Exact room metadata extracted from the uploaded Avasar Bunglows brochure
   // Coordinates: X: 0..21 (left->right), Z: 0..37 (rear->front road)
   const ROOMS = [
-    // GROUND FLOOR
-    { id:'gf_parking', floor:'ground', name:'Parking',     dim:`20'3" × 17'6"`,  x:0.5,  z:19.0, w:20.0, d:17.5, wallRole:'exterior', lx:14.2, lz:28.5, note:'Covered front bay with pedestrian gate + main car gate. Staircase sits in top-left.' },
-    { id:'gf_hall',    floor:'ground', name:'Drg. Hall (Extended)', dim:`9'0" × 14'4½"`, x:11.5, z:4.5,  w:9.0,  d:14.38, wallRole:'hall',    lx:16.0, lz:11.6, note:'Extended hall after removing GF A.Toilet. Wide open kitchen walkway; TV unit mounted on solid bedroom wall.' },
-    { id:'gf_kitchen', floor:'ground', name:'Kitchen',     dim:`10'10½" × 7'9"`, x:0.5,  z:11.0, w:11.0, d:7.88, wallRole:'kitchen',  lx:5.9,  lz:15.0, note:'Open to hall; sink & 4-burner hob along stair-facing wall.' },
-    { id:'gf_bed',     floor:'ground', name:'Bed Room',    dim:`10'10½" × 10'0"`,x:0.5,  z:0.5,  w:11.0, d:10.0, wallRole:'bed',      lx:6.0,  lz:5.5,  note:'Wardrobe wall backs the kitchen; window faces rear wash.' },
-    { id:'gf_wash',    floor:'ground', name:'Wash',        dim:`8'7½" × 3'6¾"`,  x:12.0, z:0.5,  w:8.5,  d:3.56, wallRole:'exterior', lx:16.3, lz:2.3,  note:'Rear utility wash area with plumbing & washing machine bay.' },
+    // GROUND FLOOR (slabs meet wall centerlines — zero exposed concrete seams)
+    { id:'gf_parking', floor:'ground', name:'Parking',     dim:`20'3" × 17'6"`,  x:0.25, z:18.9, w:20.5, d:17.95, wallRole:'exterior', lx:14.2, lz:28.5, note:'Covered front bay with pedestrian gate + main car gate. Staircase sits in top-left.' },
+    { id:'gf_hall',    floor:'ground', name:'Drg. Hall (Extended)', dim:`9'0" × 14'4½"`, x:11.5, z:4.28, w:9.25, d:14.62, wallRole:'hall', lx:16.0, lz:12.6, note:'Extended hall after removing GF A.Toilet. Wide open kitchen walkway; TV unit mounted on solid bedroom wall.' },
+    { id:'gf_kitchen', floor:'ground', name:'Kitchen',     dim:`10'10½" × 7'9"`, x:0.25, z:10.75, w:11.3, d:8.15, wallRole:'kitchen', lx:5.9, lz:15.0, note:'Open to hall; sink & 4-burner hob along stair-facing wall.' },
+    { id:'gf_bed',     floor:'ground', name:'Bed Room',    dim:`10'10½" × 10'0"`,x:0.25, z:0.25, w:11.5, d:10.5, wallRole:'bed',     lx:6.0, lz:5.5,  note:'Wardrobe wall backs the kitchen; window faces rear wash.' },
+    { id:'gf_wash',    floor:'ground', name:'Wash',        dim:`8'7½" × 3'6¾"`,  x:11.75, z:0.25, w:9.0, d:4.03, wallRole:'exterior', lx:16.3, lz:2.3, note:'Rear utility wash area with plumbing & washing machine bay.' },
 
-    // FIRST FLOOR
-    { id:'ff_balcony', floor:'first',  name:'Balcony',     dim:`11'7½" × 5'0"`,  x:9.6,  z:32.0, w:10.9, d:4.6,  wallRole:'exterior', lx:15.1, lz:34.3, note:'Cantilevered front balcony with glass railing & wood soffit.' },
-    { id:'ff_child',   floor:'first',  name:'Child Bed',   dim:`9'0" × 10'0"`,   x:0.5,  z:26.5, w:9.0,  d:10.0, wallRole:'child',    lx:5.0,  lz:31.5, note:'Front-left bedroom over parking; wardrobe backs the staircase.' },
-    { id:'ff_hall',    floor:'first',  name:'Drg. Hall',   dim:`10'10½" × 13'10½"`, x:9.7, z:18.12, w:10.8, d:13.88, wallRole:'hall', lx:15.2, lz:25.2, note:'Spacious center hall linking balcony, Pooja, kitchen & bedrooms.' },
-    { id:'ff_kitchen', floor:'first',  name:'Kitchen + Pooja', dim:`8'7½" × 11'7½"`, x:11.88, z:6.5, w:8.62, d:11.62, wallRole:'kitchen', lx:16.2, lz:12.3, note:'L-shaped modular counter with dedicated Pooja nook facing the hall.' },
-    { id:'ff_gtoilet', floor:'first',  name:'G. Toilet',   dim:`6'6" × 3'6"`,    x:1.5,  z:15.0, w:6.5,  d:3.5,  wallRole:'bath',     lx:4.8,  lz:16.8, note:'General toilet above stairs with washbasin niche beside door.' },
-    { id:'ff_master',  floor:'first',  name:'Master Bed',  dim:`11'3" × 10'0"`,  x:0.5,  z:4.5,  w:11.25, d:10.0, wallRole:'master',  lx:6.1,  lz:9.5,  note:'Wardrobe on left wall, opens to rear Open Terrace & A.Toilet.' },
-    { id:'ff_atoilet', floor:'first',  name:'A. Toilet',   dim:`6'0" × 3'11¼"`,  x:0.5,  z:0.5,  w:6.0,  d:3.94, wallRole:'bath',     lx:3.5,  lz:2.5,  note:'Attached master bathroom with WC, shower & vanity sink.' },
-    { id:'ff_terrace', floor:'first',  name:'Open Terrace',dim:`5'3" × 3'6¾"`,   x:6.75, z:0.5,  w:5.0,  d:3.56, wallRole:'exterior', lx:9.3,  lz:2.3,  note:'Private ventilation terrace accessed via sliding glass door.' },
-    { id:'ff_wash',    floor:'first',  name:'Wash',        dim:`8'7½" × 4'0"`,   x:11.88, z:2.2, w:8.62, d:4.0,  wallRole:'exterior', lx:16.2, lz:4.2,  note:'Utility wash deck behind the first-floor kitchen.' },
+    // FIRST FLOOR (slabs meet wall centerlines — zero exposed concrete seams)
+    { id:'ff_balcony', floor:'first',  name:'Balcony',     dim:`11'7½" × 5'0"`,  x:9.65, z:31.85, w:11.1, d:4.85, wallRole:'exterior', lx:15.1, lz:34.3, note:'Cantilevered front balcony with glass railing & wood soffit.' },
+    { id:'ff_child',   floor:'first',  name:'Child Bed',   dim:`9'0" × 10'0"`,   x:0.25, z:26.5,  w:9.4,  d:10.25, wallRole:'child',   lx:5.0, lz:31.5, note:'Front-left bedroom over parking; wardrobe backs the staircase.' },
+    { id:'ff_hall',    floor:'first',  name:'Drg. Hall',   dim:`10'10½" × 13'10½"`, x:9.65, z:18.05, w:11.1, d:13.8, wallRole:'hall',  lx:15.2, lz:25.2, note:'Spacious center hall linking balcony, Pooja, kitchen & bedrooms.' },
+    { id:'ff_kitchen', floor:'first',  name:'Kitchen + Pooja', dim:`8'7½" × 11'7½"`, x:11.75, z:6.25, w:9.0, d:11.8, wallRole:'kitchen', lx:16.2, lz:12.3, note:'L-shaped modular counter with dedicated Pooja nook facing the hall.' },
+    { id:'ff_gtoilet', floor:'first',  name:'G. Toilet',   dim:`6'6" × 3'6"`,    x:1.25, z:14.75, w:6.85, d:4.0,  wallRole:'bath',     lx:4.8, lz:16.8, note:'General toilet above stairs with washbasin niche beside door.' },
+    { id:'ff_master',  floor:'first',  name:'Master Bed',  dim:`11'3" × 10'0"`,  x:0.25, z:4.35,  w:11.5, d:10.4, wallRole:'master',   lx:6.1, lz:9.5,  note:'Wardrobe on left wall, opens to rear Open Terrace & A.Toilet.' },
+    { id:'ff_atoilet', floor:'first',  name:'A. Toilet',   dim:`6'0" × 3'11¼"`,  x:0.25, z:0.25,  w:6.4,  d:4.1,  wallRole:'bath',     lx:3.5, lz:2.5,  note:'Attached master bathroom with WC, shower & vanity sink.' },
+    { id:'ff_terrace', floor:'first',  name:'Open Terrace',dim:`5'3" × 3'6¾"`,   x:6.65, z:0.25,  w:5.1,  d:4.1,  wallRole:'exterior', lx:9.3, lz:2.3,  note:'Private ventilation terrace accessed via sliding glass door.' },
+    { id:'ff_wash',    floor:'first',  name:'Wash',        dim:`8'7½" × 4'0"`,   x:11.75, z:2.0,  w:9.0,  d:4.25, wallRole:'exterior', lx:16.2, lz:4.2,  note:'Utility wash deck behind the first-floor kitchen.' },
   ];
 
   const state = {
@@ -2292,12 +2292,48 @@
     pivot.rotation.y = angleY;
     const mat = isGlass ? matGlass : matWood;
     addBox(pivot, width, h, 0.14, width/2, h/2, 0, mat, { cast: !isGlass });
-    // handle
     if (!isGlass) {
       addBox(pivot, 0.34, 0.12, 0.28, width - 0.45, 3.2, 0, matMetal, { cast: false });
     }
     parent.add(pivot);
     return pivot;
+  }
+
+  // Architectural doorway with wood jamb posts, top lintel header (wall-height aware), and properly hinged leaf
+  function addFramedDoor(parent, x1, z1, x2, z2, thick, wallH, matWall, opts = {}) {
+    const isX = Math.abs(x2 - x1) >= Math.abs(z2 - z1);
+    const len = isX ? Math.abs(x2 - x1) : Math.abs(z2 - z1);
+    const sx = Math.min(x1, x2), sz = Math.min(z1, z2);
+    const cx = (x1 + x2) / 2, cz = (z1 + z2) / 2;
+    const doorH = opts.h || 6.8;
+    const jambT = 0.16;
+    const frameMat = opts.frameMat || matWoodDark;
+    // Left & right jambs flush with opening edges
+    if (isX) {
+      addBox(parent, jambT, doorH, thick + 0.08, sx + jambT/2, doorH/2, cz, frameMat);
+      addBox(parent, jambT, doorH, thick + 0.08, sx + len - jambT/2, doorH/2, cz, frameMat);
+      addBox(parent, len, 0.14, thick + 0.08, cx, doorH - 0.07, cz, frameMat);
+      // Solid wall lintel header above doorway (tracks wall-height slider cleanly)
+      const headH = Math.max(0.2, wallH - doorH);
+      const head = addBox(parent, len, headH, thick, cx, doorH + headH/2, cz, matWall, { cast: true });
+      head.userData.isHeader = true; head.userData.doorH = doorH;
+    } else {
+      addBox(parent, thick + 0.08, doorH, jambT, cx, doorH/2, sz + jambT/2, frameMat);
+      addBox(parent, thick + 0.08, doorH, jambT, cx, doorH/2, sz + len - jambT/2, frameMat);
+      addBox(parent, thick + 0.08, 0.14, len, cx, doorH - 0.07, cz, frameMat);
+      const headH = Math.max(0.2, wallH - doorH);
+      const head = addBox(parent, thick, headH, len, cx, doorH + headH/2, cz, matWall, { cast: true });
+      head.userData.isHeader = true; head.userData.doorH = doorH;
+    }
+    // Door leaf positioned cleanly inside opening
+    const leafW = Math.max(0.6, len - jambT * 2);
+    const hingeEnd = !!opts.hingeEnd;
+    const hx = isX ? (hingeEnd ? sx + len - jambT : sx + jambT) : cx;
+    const hz = isX ? cz : (hingeEnd ? sz + len - jambT : sz + jambT);
+    // Base angle places closed leaf straight along the wall from hinge toward opposite jamb
+    let baseAngle = isX ? (hingeEnd ? Math.PI : 0) : (hingeEnd ? Math.PI/2 : -Math.PI/2);
+    const swing = opts.swing !== undefined ? opts.swing : 0.7;
+    return addDoor(parent, hx, hz, leafW, baseAngle + swing, doorH - 0.14, !!opts.isGlass);
   }
 
   // Reusable Furniture Builders
@@ -2481,26 +2517,33 @@
   function makeStaircase(parent, x, z, w, d) {
     const g = new THREE.Group();
     g.position.set(x, 0, z);
-    const matStep = new THREE.MeshStandardMaterial({ color: 0xddd4c6, roughness: 0.72 });
-    const matRise = new THREE.MeshStandardMaterial({ color: 0xbdaea0, roughness: 0.8 });
-    // U-shaped dog-leg stair: flight 1 right->left, landing, flight 2 left->right up
-    const steps1 = 7, run1 = (w - 2.6) / steps1;
+    const matStep = new THREE.MeshStandardMaterial({ color: 0xe3dcd0, roughness: 0.72 });
+    const matRise = new THREE.MeshStandardMaterial({ color: 0xc2b6a8, roughness: 0.82 });
+    // Dog-leg U-shaped stair: lower flight (front, right->left), left landing, upper flight (rear, left->right)
+    const steps1 = 7, run1 = (w - 2.4) / steps1;
     for (let i = 0; i < steps1; i++) {
-      const h = (i + 1) * 0.68;
-      addBox(g, run1 + 0.04, h, 2.7, w - 2.4 - (i + 0.5)*run1, h/2, d - 1.35, i % 2 === 0 ? matStep : matRise);
+      const h = (i + 1) * 0.65;
+      addBox(g, run1 + 0.02, h, 2.65, w - (i + 0.5)*run1, h/2, d - 1.325, i % 2 === 0 ? matStep : matRise);
     }
-    // Landing on left
-    const lh = steps1 * 0.68;
+    // Left half-landing solid base
+    const lh = steps1 * 0.65;
     addBox(g, 2.4, lh, d, 1.2, lh/2, d/2, matStep);
-    // Flight 2 left->right rear side
+    // Upper flight (rear side, left->right) with enclosed angled base blocks
     const steps2 = 7;
     for (let i = 0; i < steps2; i++) {
-      const h = lh + (i + 1) * 0.72;
-      addBox(g, run1 + 0.04, 0.45, 2.7, 2.4 + (i + 0.5)*run1, h - 0.22, 1.35, matStep);
+      const h = lh + (i + 1) * 0.65;
+      addBox(g, run1 + 0.02, h, 2.65, 2.4 + (i + 0.5)*run1, h/2, 1.325, i % 2 === 0 ? matStep : matRise);
     }
-    // Central glass / metal railing
-    addBox(g, w - 3.6, 2.4, 0.12, 2.4 + (w - 3.6)/2, lh + 3.2, 2.78, matMetal, { cast: false });
-    addBox(g, w - 3.6, 2.0, 0.08, 2.4 + (w - 3.6)/2, lh + 2.8, 2.78, matGlass, { cast: false });
+    // Slender stainless steel rail & tinted glass divider along center stair well
+    const wellLen = w - 2.6;
+    const wellH = 2.6;
+    const railX = 2.4 + wellLen/2;
+    const railZ = d/2;
+    addBox(g, wellLen, 0.14, 0.12, railX, lh + wellH, railZ, matMetal, { cast: false });
+    addBox(g, wellLen, wellH - 0.15, 0.08, railX, lh + wellH/2, railZ, matGlass, { cast: false });
+    // Newel posts
+    addBox(g, 0.16, wellH + 0.1, 0.16, 2.45, lh + wellH/2, railZ, matMetal, { cast: false });
+    addBox(g, 0.16, wellH + 0.1, 0.16, w - 0.25, lh + wellH/2, railZ, matMetal, { cast: false });
     parent.add(g);
     return g;
   }
@@ -2618,23 +2661,24 @@
   // Exterior right wall
   addWallSeg(groundGroup, 20.75, 0.25, 20.75, 11.6, 0.55, wallGF, gfHallMat);
   addWallSeg(groundGroup, 20.75, 15.8, 20.75, 19.0, 0.55, wallGF, gfHallMat);
-  addWallSeg(groundGroup, 20.75, 11.6, 20.75, 15.8, 0.55, wallGF, gfHallMat, { noScale: true }); // window sill lower
   addBox(groundGroup, 0.55, 2.7, 4.2, 20.75, 1.35, 13.7, gfHallMat);
   addWindow(groundGroup, 20.75, 13.7, 4.0, false, 2.7, 3.8, 0.55);
 
-  // Front wall separating house interior & Parking (Z = 18.9)
-  addWallSeg(groundGroup, 0.25, 18.9, 10.6, 18.9, 0.55, wallGF, gfHallMat); // kitchen front wall
-  // Door gap at X: 11.5..14.5 -> wall section right of door
-  addWallSeg(groundGroup, 14.5, 18.9, 20.75, 18.9, 0.55, wallGF, gfHallMat);
-  addDoor(groundGroup, 11.55, 18.9, 2.9, -0.55, 7.0, false);
+  // Front wall separating house interior & Parking (Z = 18.9) — ZERO gaps, framed main entrance door!
+  addWallSeg(groundGroup, 0.25, 18.9, 11.55, 18.9, 0.55, wallGF, gfHallMat); // kitchen front wall flush to jamb
+  addFramedDoor(groundGroup, 11.55, 18.9, 14.55, 18.9, 0.55, wallGF, gfHallMat, { h: 7.0, hingeEnd: true, swing: -0.95 });
+  addWallSeg(groundGroup, 14.55, 18.9, 20.75, 18.9, 0.55, wallGF, gfHallMat);
 
-  // Interior walls Ground Floor
-  addWallSeg(groundGroup, 0.5, 10.75, 8.2, 10.75, 0.45, wallGF, gfHallMat); // bed/kitchen divider
-  addDoor(groundGroup, 8.4, 10.75, 2.7, -0.8, 6.8);
-  addWallSeg(groundGroup, 11.75, 0.5, 11.75, 10.75, 0.45, wallGF, gfHallMat); // bed/wash+passage
-  // Wash divider wall with clean doorway (GF A.Toilet removed to extend Drg. Hall)
-  addWallSeg(groundGroup, 15.0, 4.28, 20.5, 4.28, 0.4, wallGF, gfHallMat);
-  addDoor(groundGroup, 12.3, 4.28, 2.4, -0.45, 6.8);
+  // Interior walls Ground Floor — EVERY doorway framed flush with adjacent walls!
+  addWallSeg(groundGroup, 0.25, 10.75, 8.45, 10.75, 0.45, wallGF, gfHallMat); // bed/kitchen divider
+  addFramedDoor(groundGroup, 8.45, 10.75, 11.25, 10.75, 0.45, wallGF, gfHallMat, { h: 6.8, hingeEnd: false, swing: 0.9 });
+  addWallSeg(groundGroup, 11.25, 10.75, 11.98, 10.75, 0.45, wallGF, gfHallMat); // corner return meeting bedroom wall
+  addWallSeg(groundGroup, 11.75, 0.25, 11.75, 10.97, 0.45, wallGF, gfHallMat); // solid bed/hall+wash wall
+
+  // Wash divider wall with framed doorway opening INWARD into Wash (clears TV unit!)
+  addWallSeg(groundGroup, 11.75, 4.28, 12.2, 4.28, 0.4, wallGF, gfHallMat);
+  addFramedDoor(groundGroup, 12.2, 4.28, 14.8, 4.28, 0.4, wallGF, gfHallMat, { h: 6.8, hingeEnd: false, swing: 0.95 });
+  addWallSeg(groundGroup, 14.8, 4.28, 20.75, 4.28, 0.4, wallGF, gfHallMat);
 
   // Staircase Ground Floor
   makeStaircase(groundGroup, 0.5, 19.25, 9.2, 7.2);
@@ -2750,14 +2794,19 @@
   addBox(firstGroup, 4.6, 2.3, 0.5, 4.9, 1.15, 36.75, matFacadeAcc);
   addWindow(firstGroup, 4.9, 36.75, 4.4, true, 2.3, 4.3, 0.5);
   addWallSeg(firstGroup, 7.2, 36.75, 9.75, 36.75, 0.5, wallFF, matFacadeAcc);
-  // Side wrap wall Child Bed / Balcony
-  addWallSeg(firstGroup, 9.65, 26.5, 9.65, 36.75, 0.45, wallFF, matWallGlobal);
-  addDoor(groundGroup ? firstGroup : firstGroup, 9.65, 28.0, 2.6, 0.85, 6.8);
+  // Child Bed right wall (Z: 26.5..36.75) with properly split framed doorway!
+  addWallSeg(firstGroup, 9.65, 26.5, 9.65, 27.6, 0.45, wallFF, matWallGlobal);
+  addFramedDoor(firstGroup, 9.65, 27.6, 9.65, 30.35, 0.45, wallFF, matWallGlobal, { h: 6.8, hingeEnd: false, swing: -0.9 });
+  addWallSeg(firstGroup, 9.65, 30.35, 9.65, 36.75, 0.45, wallFF, matWallGlobal);
+  // Solid stair-side backing wall behind FF TV unit (X = 9.65, Z = 21.6..26.5)
+  addWallSeg(firstGroup, 9.65, 21.6, 9.65, 26.5, 0.42, wallFF, matWallGlobal);
 
-  // Balcony separator wall (between Drg. Hall and Balcony at Z = 31.85)
-  addBox(firstGroup, 6.4, 2.2, 0.45, 17.3, 1.1, 31.85, matWallGlobal);
-  addWindow(firstGroup, 17.3, 31.85, 6.2, true, 2.2, 4.8, 0.45);
-  addDoor(firstGroup, 10.6, 31.85, 2.8, -0.45, 7.0, true);
+  // Balcony separator wall (between Drg. Hall and Balcony at Z = 31.85) — ZERO gaps!
+  addWallSeg(firstGroup, 9.65, 31.85, 10.4, 31.85, 0.45, wallFF, matWallGlobal);
+  addFramedDoor(firstGroup, 10.4, 31.85, 13.4, 31.85, 0.45, wallFF, matWallGlobal, { h: 7.0, hingeEnd: false, swing: -0.55, isGlass: true });
+  addWallSeg(firstGroup, 13.4, 31.85, 14.2, 31.85, 0.45, wallFF, matWallGlobal);
+  addBox(firstGroup, 6.55, 2.2, 0.45, 17.475, 1.1, 31.85, matWallGlobal);
+  addWindow(firstGroup, 17.475, 31.85, 6.2, true, 2.2, 4.8, 0.45);
 
   // Balcony glass railing + dark frame (matching photo-5.jpg!)
   addBox(firstGroup, 11.1, 0.35, 0.35, 15.1, 0.3, 36.65, matFacadeAcc);
@@ -2766,32 +2815,43 @@
   addBox(firstGroup, 0.45, wallFF, 4.9, 20.75, wallFF/2, 34.4, matFacadeAcc);
 
   // Interior walls First Floor
-  // A.Toilet + Open Terrace divider from Master Bed
-  addWallSeg(firstGroup, 0.5, 4.35, 6.5, 4.35, 0.4, wallFF, matWallGlobal);
-  addDoor(firstGroup, 3.8, 4.35, 2.2, -0.7, 6.8);
-  addWallSeg(firstGroup, 6.65, 0.5, 6.65, 4.35, 0.4, wallFF, matWallGlobal);
-  // Sliding glass door to Open Terrace
-  addBox(firstGroup, 4.4, 6.4, 0.14, 9.2, 3.2, 4.35, matGlass, { cast: false });
-  addBox(firstGroup, 4.6, 0.2, 0.26, 9.2, 0.18, 4.35, matFacadeAcc);
-  addBox(firstGroup, 4.6, 0.2, 0.26, 9.2, 6.45, 4.35, matFacadeAcc);
+  // A.Toilet + Open Terrace divider from Master Bed — properly split framed door!
+  addWallSeg(firstGroup, 0.25, 4.35, 3.4, 4.35, 0.4, wallFF, matWallGlobal);
+  addFramedDoor(firstGroup, 3.4, 4.35, 5.75, 4.35, 0.4, wallFF, matWallGlobal, { h: 6.8, hingeEnd: false, swing: 0.85 });
+  addWallSeg(firstGroup, 5.75, 4.35, 6.75, 4.35, 0.4, wallFF, matWallGlobal);
+  addWallSeg(firstGroup, 6.65, 0.25, 6.65, 4.35, 0.4, wallFF, matWallGlobal);
+  // Sliding glass door to Open Terrace (framed flush between X=6.65 and X=11.75)
+  addBox(firstGroup, 4.9, 6.4, 0.14, 9.2, 3.2, 4.35, matGlass, { cast: false });
+  addBox(firstGroup, 5.1, 0.2, 0.28, 9.2, 0.16, 4.35, matFacadeAcc);
+  addBox(firstGroup, 5.1, 0.2, 0.28, 9.2, 6.45, 4.35, matFacadeAcc);
+  addBox(firstGroup, 0.14, 6.4, 0.24, 9.2, 3.2, 4.35, matFacadeAcc);
 
-  // Master Bed right wall (backing Kitchen) + front wall
-  addWallSeg(firstGroup, 11.75, 4.35, 11.75, 14.75, 0.45, wallFF, matWallGlobal);
-  addWallSeg(firstGroup, 0.5, 14.75, 8.2, 14.75, 0.45, wallFF, matWallGlobal);
-  addDoor(firstGroup, 8.5, 14.75, 2.7, -0.9, 6.8);
+  // Master Bed right wall (backing Kitchen) + front wall with flush framed doorway
+  addWallSeg(firstGroup, 11.75, 0.25, 11.75, 14.95, 0.45, wallFF, matWallGlobal);
+  addWallSeg(firstGroup, 0.25, 14.75, 8.45, 14.75, 0.45, wallFF, matWallGlobal);
+  addFramedDoor(firstGroup, 8.45, 14.75, 11.25, 14.75, 0.45, wallFF, matWallGlobal, { h: 6.8, hingeEnd: false, swing: 0.9 });
+  addWallSeg(firstGroup, 11.25, 14.75, 11.95, 14.75, 0.45, wallFF, matWallGlobal);
 
-  // G.Toilet walls + external washbasin niche
-  addWallSeg(firstGroup, 1.5, 18.75, 8.2, 18.75, 0.4, wallFF, matWallGlobal);
-  addWallSeg(firstGroup, 8.1, 14.8, 8.1, 16.0, 0.4, wallFF, matWallGlobal);
-  addDoor(firstGroup, 8.1, 16.2, 2.2, -0.35, 6.8);
+  // G.Toilet walls + framed doorway + external washbasin niche
+  addWallSeg(firstGroup, 1.25, 18.75, 8.3, 18.75, 0.4, wallFF, matWallGlobal);
+  addWallSeg(firstGroup, 8.1, 14.75, 8.1, 15.85, 0.4, wallFF, matWallGlobal);
+  addFramedDoor(firstGroup, 8.1, 15.85, 8.1, 18.15, 0.4, wallFF, matWallGlobal, { h: 6.8, hingeEnd: false, swing: -0.9 });
+  addWallSeg(firstGroup, 8.1, 18.15, 8.1, 18.95, 0.4, wallFF, matWallGlobal);
   // Vanity sink tucked in alcove outside G.Toilet
-  addBox(firstGroup, 1.8, 2.2, 1.25, 9.4, 1.1, 15.65, matWood);
-  addBox(firstGroup, 1.86, 0.14, 1.3, 9.4, 2.27, 15.65, matWhiteCer);
-  addBox(firstGroup, 1.3, 2.2, 0.08, 9.4, 4.4, 15.1, matGlass, { cast: false });
+  addBox(firstGroup, 1.8, 2.2, 1.25, 9.55, 1.1, 15.65, matWood);
+  addBox(firstGroup, 1.86, 0.14, 1.3, 9.55, 2.27, 15.65, matWhiteCer);
+  addBox(firstGroup, 1.3, 2.2, 0.08, 9.55, 4.4, 15.05, matGlass, { cast: false });
 
-  // Wash / Kitchen divider
-  addWallSeg(firstGroup, 11.88, 6.25, 17.5, 6.25, 0.4, wallFF, matWallGlobal);
-  addDoor(firstGroup, 17.8, 6.25, 2.4, -0.5, 6.8);
+  // Matching floor slab inside the FF vanity/passage alcove (X=8.1..11.88, Z=14.75..18.75) so zero bare concrete shows!
+  const ffPassageFloor = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.18, 4.1), roomFloorMats.ff_hall || matFacadeWht);
+  ffPassageFloor.position.set(9.95, 0.09, 16.75);
+  ffPassageFloor.receiveShadow = true;
+  firstGroup.add(ffPassageFloor);
+
+  // Wash / Kitchen divider with framed doorway opening INWARD into Wash
+  addWallSeg(firstGroup, 11.75, 6.25, 17.65, 6.25, 0.4, wallFF, matWallGlobal);
+  addFramedDoor(firstGroup, 17.65, 6.25, 20.25, 6.25, 0.4, wallFF, matWallGlobal, { h: 6.8, hingeEnd: false, swing: 0.9 });
+  addWallSeg(firstGroup, 20.25, 6.25, 20.75, 6.25, 0.4, wallFF, matWallGlobal);
 
   // Staircase First Floor
   makeStaircase(firstGroup, 0.5, 19.1, 9.2, 7.2);
@@ -2894,7 +2954,7 @@
 
   // Toilets & Wash
   makeToiletFixtures(firstGroup, 1.9, 1.7, 0, 5.1, 1.3, 0);
-  makeToiletFixtures(firstGroup, 2.9, 16.5, -Math.PI/2, 9.4, 15.65, 0); // G.Toilet + outside basin already placed
+  makeToiletFixtures(firstGroup, 2.9, 16.5, -Math.PI/2, 0, 0, 0, true); // outside basin already placed
   makeWasher(firstGroup, 14.0, 4.1);
 
   // Balcony Bistro Set
@@ -3123,6 +3183,16 @@
     scene.traverse(obj => {
       if (obj.userData && obj.userData.isCap) {
         obj.position.y = obj.userData.yBottom + h + 0.07;
+      } else if (obj.userData && obj.userData.isHeader) {
+        const dh = obj.userData.doorH || 6.8;
+        if (h <= dh + 0.05) {
+          obj.visible = false;
+        } else {
+          obj.visible = true;
+          const nh = h - dh;
+          obj.scale.y = nh / Math.max(0.2, obj.geometry.parameters.height);
+          obj.position.y = dh + nh / 2;
+        }
       }
     });
     updateRoomAccentLiners();
