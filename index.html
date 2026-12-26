@@ -587,7 +587,7 @@
         <button class="switch on" data-opt="ffKitchenBuild"></button>
       </div>
       <div class="toggle-row">
-        <span>Washing Area Mirror &amp; Vanity<small>Backlit LED mirror, fluted slats &amp; basin inside alcove</small></span>
+        <span>Toilet-to-TV Mirror &amp; Vanity<small>Hall-side backlit mirror + Washing Area basin mirror</small></span>
         <button class="switch on" data-opt="mirrorWall"></button>
       </div>
       <div class="toggle-row">
@@ -1884,7 +1884,7 @@
     { id:'ff_child',   floor:'first',  name:'Child Bed',      dim:`9'0" × 10'0"`,     x:0.38,  z:26.50, w:9.00,  d:10.00, wallRole:'child',    lx:4.9,  lz:31.5, note:'Door hugs staircase wall leaving full ~2.5 ft wall stub on balcony side.' },
     { id:'ff_hall',    floor:'first',  name:'Drg. Hall',      dim:`10'10½" × 13'10½"`,x:9.75,  z:17.63, w:10.87, d:13.87, wallRole:'hall',     lx:15.2, lz:25.4, note:'Main entrance door from stair landing (north-west); ~8 ft solid wall to Child Bed door.' },
     { id:'ff_kitchen', floor:'first',  name:'Kitchen (Planned)', dim:`8'7½" × 11'7½"`, x:12.00, z:6.00,  w:8.62,  d:11.63, wallRole:'kitchen',  lx:16.3, lz:11.8, note:'Master Bed door faces straight across into kitchen; Wash door left, window right, solid east wall.' },
-    { id:'ff_gtoilet', floor:'first',  name:'G. Toilet',      dim:`6'6" × 3'6"`,      x:2.35,  z:14.25, w:6.60,  d:3.50,  wallRole:'bath',     lx:5.65, lz:16.0, note:'Aligned flush with TV unit (Z=17.75). Open Washing Area + backlit mirror & clear walkway directly in front of toilet door.' },
+    { id:'ff_gtoilet', floor:'first',  name:'G. Toilet',      dim:`6'6" × 3'6"`,      x:2.35,  z:14.25, w:6.60,  d:3.50,  wallRole:'bath',     lx:5.65, lz:16.0, note:'Aligned flush with TV unit (Z=17.75). Entered from KITCHEN side via open Washing Area (solid mirror wall faces Hall).' },
     { id:'ff_master',  floor:'first',  name:'Master Bed',     dim:`11'3" × 10'0"`,    x:0.38,  z:4.15,  w:11.25, d:10.10, wallRole:'master',   lx:6.0,  lz:9.2,  note:'Door on east wall facing Kitchen (matches plan & site photos); opens to Open Terrace & A.Toilet.' },
     { id:'ff_atoilet', floor:'first',  name:'A. Toilet',      dim:`6'0" × 3'11¼"`,    x:0.38,  z:0.25,  w:6.00,  d:3.90,  wallRole:'bath',     lx:3.4,  lz:2.20, note:'Attached master bathroom with WC, shower & vanity sink.' },
     { id:'ff_terrace', floor:'first',  name:'Open Terrace',   dim:`5'3" × 3'6¾"`,     x:6.75,  z:0.55,  w:5.05,  d:3.60,  wallRole:'exterior', lx:9.3,  lz:2.35, note:'Open-air rear ventilation terrace with low tiled parapet & railing.' },
@@ -2892,8 +2892,8 @@
   ROOMS.filter(r => r.floor === 'first').forEach(r => createRoomFloor(firstGroup, r));
 
   // Matching tiled floor slab inside OPEN Washing Area & walkway in front of G.Toilet (X=8.95..12.05, Z=14.25..18.15)
-  const ffPassageFloor = new THREE.Mesh(new THREE.BoxGeometry(3.15, 0.18, 3.95), roomFloorMats.ff_hall || matFacadeWht);
-  ffPassageFloor.position.set(10.50, 0.09, 16.20);
+  const ffPassageFloor = new THREE.Mesh(new THREE.BoxGeometry(3.15, 0.18, 3.60), roomFloorMats.ff_hall || matFacadeWht);
+  ffPassageFloor.position.set(10.50, 0.09, 16.00);
   ffPassageFloor.receiveShadow = true;
   firstGroup.add(ffPassageFloor);
 
@@ -3000,42 +3000,48 @@
   addFramedDoor(firstGroup, 11.82, 10.95, 11.82, 13.85, 0.42, wallFF, matWallGlobal, { h: 6.8, hingeEnd: true, swing: 0.92, frameMat: matFacadeAcc });
   addWallSeg(firstGroup, 11.82, 13.85, 11.82, 14.45, 0.42, wallFF, matWallGlobal);
 
-  // === ALIGNED G.TOILET + OPEN WASHING AREA WALKWAY -> TV UNIT PORTAL (ALL FLUSH AT Z = 17.75!) ===
-  // G.Toilet south wall runs flush along Z = 17.75 (backs Staircase directly — zero gap, zero blocked door!)
-  addWallSeg(firstGroup, 2.35, 17.75, 9.42, 17.75, 0.42, wallFF, matWallGlobal);
-  // G.Toilet EAST wall (X = 8.95, Z = 14.25..17.75) with dark-framed DOOR opening INWARD (-X) directly off the Washing Area!
-  addWallSeg(firstGroup, 8.95, 14.25, 8.95, 14.85, 0.38, wallFF, matWallGlobal);
-  addFramedDoor(firstGroup, 8.95, 14.85, 8.95, 17.15, 0.38, wallFF, matWallGlobal, { h: 6.8, hingeEnd: true, swing: 0.95, frameMat: matFacadeAcc });
-  addWallSeg(firstGroup, 8.95, 17.15, 8.95, 17.75, 0.38, wallFF, matWallGlobal);
+  // === ALIGNED G.TOILET (Z=17.75) — ENTRANCE FROM KITCHEN SIDE ONLY, SOLID MIRROR WALL ON HALL SIDE! ===
+  // Continuous solid front wall flush at Z = 17.75 from G.Toilet straight into TV Unit portal post (NO direct hall entry!)
+  addWallSeg(firstGroup, 2.35, 17.75, 11.94, 17.75, 0.42, wallFF, matWallGlobal);
+  // G.Toilet EAST wall (X = 8.95, Z = 14.25..17.75) with dark-framed DOOR opening INWARD (-X) facing the Kitchen-side walkway!
+  addWallSeg(firstGroup, 8.95, 14.25, 8.95, 15.05, 0.38, wallFF, matWallGlobal);
+  addFramedDoor(firstGroup, 8.95, 15.05, 8.95, 17.30, 0.38, wallFF, matWallGlobal, { h: 6.8, hingeEnd: true, swing: 0.95, frameMat: matFacadeAcc });
+  addWallSeg(firstGroup, 8.95, 17.30, 8.95, 17.75, 0.38, wallFF, matWallGlobal);
 
-  // Solid side return separating open Washing Area from Kitchen (X = 11.82, Z = 14.25..17.75)
-  addWallSeg(firstGroup, 11.82, 14.25, 11.82, 17.75, 0.42, wallFF, matWallGlobal);
+  // WIDE OPEN KITCHEN-SIDE ENTRANCE (X = 11.82, Z = 14.45..17.50 -> ~3'-0" clear walk-in into Washing Area & G.Toilet!)
+  addBox(firstGroup, 0.42, 8.2, 0.14, 11.82, 4.1, 14.42, matFacadeAcc, { cast: false }); // north trim casing
+  addBox(firstGroup, 0.42, 8.2, 0.14, 11.82, 4.1, 17.52, matWoodDark, { cast: false });  // south trim meeting TV portal post
+  const washOpenHead = addBox(firstGroup, 0.42, wallFF - 7.0, 3.24, 11.82, 7.0 + (wallFF - 7.0)/2, 15.97, matWallGlobal);
+  washOpenHead.userData.isHeader = true; washOpenHead.userData.doorH = 7.0; washOpenHead.userData.floor = 'first';
 
-  // Slim dark-granite / walnut casing flush with wall ends (leaves FULL 2'-5" clear walk-in into Washing Area!)
-  addBox(firstGroup, 0.08, 8.2, 0.52, 9.38, 4.1, 17.75, matFacadeAcc); // flush left casing trim
-  addBox(firstGroup, 0.08, 8.2, 0.52, 11.86, 4.1, 17.75, matWoodDark); // flush right trim meeting TV portal
-  addBox(firstGroup, 2.60, 0.32, 0.54, 10.62, 8.15, 17.75, matWoodDark);// continuous top lintel bridging Toilet -> TV Portal!
-
-  // Designer Washing Area Mirror + Fluted Wood + Floating Vanity inside the alcove (north back wall Z = 14.48, facing straight into Hall!)
+  // Hall-side decorative Mirror + Fluted Walnut Wall (Z = 17.96, bridging G.Toilet seamlessly into TV Unit portal!)
   const mirrorGrp = new THREE.Group();
   const matMirror = new THREE.MeshStandardMaterial({ color: 0xe6eef2, roughness: 0.08, metalness: 0.92 });
-  // Fluted walnut backing panel across the north wall of Washing Area (X = 9.15..11.62)
-  addBox(mirrorGrp, 2.48, 8.2, 0.10, 10.38, 4.1, 14.48, matWoodDark, { cast: false });
-  for (let mx = 9.28; mx <= 11.48; mx += 0.275) {
-    addBox(mirrorGrp, 0.12, 8.0, 0.08, mx, 4.1, 14.55, matWood, { cast: false });
+  // (A) Hall-facing feature wall (X = 9.48..11.82, Z = 17.98) — continuous visual link into dark-brown TV portal
+  addBox(mirrorGrp, 2.34, 8.2, 0.08, 10.65, 4.1, 17.98, matWoodDark, { cast: false });
+  for (let hx = 9.60; hx <= 11.70; hx += 0.26) {
+    addBox(mirrorGrp, 0.11, 8.0, 0.07, hx, 4.1, 18.04, matWood, { cast: false });
   }
-  // Tall brass-framed backlit LED mirror facing straight south out through the Washing Area portal!
-  addBox(mirrorGrp, 1.82, 3.95, 0.08, 10.50, 4.95, 14.60, matPoojaGlow, { cast: false });
-  addBox(mirrorGrp, 1.70, 3.82, 0.08, 10.50, 4.95, 14.65, matBrass, { cast: false });
-  addBox(mirrorGrp, 1.56, 3.70, 0.06, 10.50, 4.95, 14.69, matMirror, { cast: false });
-  // Compact floating marble vanity + round ceramic basin & brass faucet (leaves FULL 2.3 ft standing/walking clearance in front!)
-  addBox(mirrorGrp, 1.95, 0.18, 0.95, 10.50, 2.55, 15.02, matWhiteCer);
-  addBox(mirrorGrp, 1.85, 0.34, 0.85, 10.50, 2.30, 14.98, matWoodDark);
-  const basin = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.28, 0.34, 18), matWhiteCer);
-  basin.position.set(10.50, 2.81, 15.06); basin.castShadow = true; mirrorGrp.add(basin);
-  addBox(mirrorGrp, 0.08, 0.45, 0.08, 10.50, 2.88, 14.70, matBrass, { cast: false });
-  addBox(mirrorGrp, 0.07, 0.07, 0.28, 10.50, 3.08, 14.84, matBrass, { cast: false });
-  addWarmLight(mirrorGrp, 10.50, 6.2, 16.1, 10, 0.55);
+  addBox(mirrorGrp, 1.72, 4.15, 0.07, 10.65, 4.95, 18.09, matPoojaGlow, { cast: false });
+  addBox(mirrorGrp, 1.60, 4.02, 0.07, 10.65, 4.95, 18.14, matBrass, { cast: false });
+  addBox(mirrorGrp, 1.46, 3.88, 0.05, 10.65, 4.95, 18.18, matMirror, { cast: false });
+  // Slim decorative floating console ledge (0.42 ft deep — clears Main Entrance Door cleanly!)
+  addBox(mirrorGrp, 1.90, 0.16, 0.42, 10.65, 2.55, 18.19, matWhiteCer);
+  addBox(mirrorGrp, 0.24, 0.48, 0.24, 10.15, 2.87, 18.19, matBrass, { cast: false });
+  addWarmLight(mirrorGrp, 10.65, 5.4, 18.9, 8, 0.42);
+
+  // (B) Inside the Kitchen-side Washing Area (north wall Z = 14.48, leaves FULL 2'-3" straight walkway to G.Toilet door!)
+  addBox(mirrorGrp, 1.55, 2.55, 0.06, 10.48, 4.55, 14.50, matPoojaGlow, { cast: false });
+  addBox(mirrorGrp, 1.44, 2.42, 0.06, 10.48, 4.55, 14.54, matBrass, { cast: false });
+  addBox(mirrorGrp, 1.32, 2.30, 0.05, 10.48, 4.55, 14.58, matMirror, { cast: false });
+  addBox(mirrorGrp, 1.65, 0.16, 0.80, 10.48, 2.55, 14.88, matWhiteCer);
+  addBox(mirrorGrp, 1.55, 0.30, 0.72, 10.48, 2.32, 14.84, matWoodDark);
+  const basin = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.25, 0.30, 18), matWhiteCer);
+  basin.position.set(10.48, 2.78, 14.90); basin.castShadow = true; mirrorGrp.add(basin);
+  addBox(mirrorGrp, 0.07, 0.40, 0.07, 10.48, 2.84, 14.58, matBrass, { cast: false });
+  addBox(mirrorGrp, 0.06, 0.06, 0.24, 10.48, 3.02, 14.70, matBrass, { cast: false });
+  addWarmLight(mirrorGrp, 10.48, 6.2, 16.0, 9, 0.50);
+
   firstGroup.add(mirrorGrp);
   registerOpt('mirrorWall', mirrorGrp);
 
@@ -3456,7 +3462,7 @@
       top:     { pos: [10.5, 62 + midY, 20.5], target: [10.5, midY, 18.8] },
       facade:  { pos: [11.5, 11 + midY*0.4, 72], target: [10.5, midY + 2.5, 22.0] },
       hall:    { pos: [14.6, yOff + 6.0, 31.4], target: [14.1, yOff + 3.7, 17.2] },
-      kitchen: { pos: [14.2, yOff + 11.2, 19.5], target: [16.0, yOff + 2.4, 8.6] },
+      kitchen: { pos: [16.0, yOff + 11.5, 19.8], target: [13.5, yOff + 2.6, 11.6] },
       master:  { pos: [16.5, yOff + 15, 16.5], target: [5.5, yOff + 2.4, 9.0] },
     };
     if (state.floorMode === 'ground' && preset === 'hall') {
