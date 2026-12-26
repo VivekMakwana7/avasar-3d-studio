@@ -661,7 +661,7 @@
       <div class="room-meta" style="background:rgba(34,28,22,0.05);color:var(--muted)">
         <strong style="color:var(--text)">Plot Reference</strong><br>
         Avasar Bunglows · 21'-0" × 37'-0" (777 sq ft)<br>
-        GF: Parking + 1BHK + Kitchen<br>
+        GF: Parking + Extended Hall + 1BHK + Kitchen (No GF Toilet)<br>
         FF: Balcony + 2BHK + Kitchen + Pooja<br>
         <span style="font-size:10px">Verify site beams, columns &amp; ceiling height before carpentry.</span>
       </div>
@@ -1774,7 +1774,7 @@
         kitchenTop: '#2e2b29',
         facadeAccent: '#46372d',
         defaultRoomFloors: {
-          gf_parking:'parkingCheck', gf_hall:'creamMarble', gf_kitchen:'creamMarble', gf_bed:'creamMarble', gf_toilet:'bathTile', gf_wash:'slateTile',
+          gf_parking:'parkingCheck', gf_hall:'creamMarble', gf_kitchen:'creamMarble', gf_bed:'creamMarble', gf_wash:'slateTile',
           ff_balcony:'creamMarble', ff_child:'teakWood', ff_hall:'creamMarble', ff_kitchen:'creamMarble', ff_gtoilet:'bathTile', ff_master:'greyConcrete', ff_atoilet:'bathTile', ff_terrace:'slateTile', ff_wash:'slateTile'
         }
       }
@@ -1794,7 +1794,7 @@
         kitchenTop: '#eceae4',
         facadeAccent: '#47433e',
         defaultRoomFloors: {
-          gf_parking:'slateTile', gf_hall:'whiteMarble', gf_kitchen:'whiteMarble', gf_bed:'lightOak', gf_toilet:'bathTile', gf_wash:'slateTile',
+          gf_parking:'slateTile', gf_hall:'whiteMarble', gf_kitchen:'whiteMarble', gf_bed:'lightOak', gf_wash:'slateTile',
           ff_balcony:'slateTile', ff_child:'lightOak', ff_hall:'whiteMarble', ff_kitchen:'whiteMarble', ff_gtoilet:'bathTile', ff_master:'lightOak', ff_atoilet:'bathTile', ff_terrace:'slateTile', ff_wash:'slateTile'
         }
       }
@@ -1814,7 +1814,7 @@
         kitchenTop: '#ebe7e0',
         facadeAccent: '#6b4c39',
         defaultRoomFloors: {
-          gf_parking:'parkingCheck', gf_hall:'lightOak', gf_kitchen:'terrazzo', gf_bed:'lightOak', gf_toilet:'terrazzo', gf_wash:'slateTile',
+          gf_parking:'parkingCheck', gf_hall:'lightOak', gf_kitchen:'terrazzo', gf_bed:'lightOak', gf_wash:'slateTile',
           ff_balcony:'lightOak', ff_child:'lightOak', ff_hall:'lightOak', ff_kitchen:'terrazzo', ff_gtoilet:'terrazzo', ff_master:'lightOak', ff_atoilet:'terrazzo', ff_terrace:'slateTile', ff_wash:'slateTile'
         }
       }
@@ -1834,7 +1834,7 @@
         kitchenTop: '#eceae4',
         facadeAccent: '#333437',
         defaultRoomFloors: {
-          gf_parking:'slateTile', gf_hall:'whiteMarble', gf_kitchen:'whiteMarble', gf_bed:'teakWood', gf_toilet:'greyConcrete', gf_wash:'slateTile',
+          gf_parking:'slateTile', gf_hall:'whiteMarble', gf_kitchen:'whiteMarble', gf_bed:'teakWood', gf_wash:'slateTile',
           ff_balcony:'slateTile', ff_child:'teakWood', ff_hall:'whiteMarble', ff_kitchen:'whiteMarble', ff_gtoilet:'greyConcrete', ff_master:'teakWood', ff_atoilet:'greyConcrete', ff_terrace:'slateTile', ff_wash:'slateTile'
         }
       }
@@ -1854,7 +1854,7 @@
         kitchenTop: '#d7cec0',
         facadeAccent: '#4b5952',
         defaultRoomFloors: {
-          gf_parking:'parkingCheck', gf_hall:'terrazzo', gf_kitchen:'terrazzo', gf_bed:'lightOak', gf_toilet:'bathTile', gf_wash:'slateTile',
+          gf_parking:'parkingCheck', gf_hall:'terrazzo', gf_kitchen:'terrazzo', gf_bed:'lightOak', gf_wash:'slateTile',
           ff_balcony:'terrazzo', ff_child:'lightOak', ff_hall:'terrazzo', ff_kitchen:'terrazzo', ff_gtoilet:'bathTile', ff_master:'lightOak', ff_atoilet:'bathTile', ff_terrace:'slateTile', ff_wash:'slateTile'
         }
       }
@@ -1866,10 +1866,9 @@
   const ROOMS = [
     // GROUND FLOOR
     { id:'gf_parking', floor:'ground', name:'Parking',     dim:`20'3" × 17'6"`,  x:0.5,  z:19.0, w:20.0, d:17.5, wallRole:'exterior', lx:14.2, lz:28.5, note:'Covered front bay with pedestrian gate + main car gate. Staircase sits in top-left.' },
-    { id:'gf_hall',    floor:'ground', name:'Drg. Hall',   dim:`9'0" × 9'10½"`,  x:11.5, z:9.0,  w:9.0,  d:9.88, wallRole:'hall',     lx:16.0, lz:13.8, note:'Main entry from parking, right window, L-shaped sofa layout.' },
+    { id:'gf_hall',    floor:'ground', name:'Drg. Hall (Extended)', dim:`9'0" × 14'4½"`, x:11.5, z:4.5,  w:9.0,  d:14.38, wallRole:'hall',    lx:16.0, lz:11.6, note:'Extended hall after removing GF A.Toilet. Wide open kitchen walkway; TV unit mounted on solid bedroom wall.' },
     { id:'gf_kitchen', floor:'ground', name:'Kitchen',     dim:`10'10½" × 7'9"`, x:0.5,  z:11.0, w:11.0, d:7.88, wallRole:'kitchen',  lx:5.9,  lz:15.0, note:'Open to hall; sink & 4-burner hob along stair-facing wall.' },
     { id:'gf_bed',     floor:'ground', name:'Bed Room',    dim:`10'10½" × 10'0"`,x:0.5,  z:0.5,  w:11.0, d:10.0, wallRole:'bed',      lx:6.0,  lz:5.5,  note:'Wardrobe wall backs the kitchen; window faces rear wash.' },
-    { id:'gf_toilet',  floor:'ground', name:'A. Toilet',   dim:`5'6" × 4'0"`,    x:15.0, z:4.5,  w:5.5,  d:4.0,  wallRole:'bath',     lx:17.8, lz:6.5,  note:'Accessed from passage between bedroom and drawing hall.' },
     { id:'gf_wash',    floor:'ground', name:'Wash',        dim:`8'7½" × 3'6¾"`,  x:12.0, z:0.5,  w:8.5,  d:3.56, wallRole:'exterior', lx:16.3, lz:2.3,  note:'Rear utility wash area with plumbing & washing machine bay.' },
 
     // FIRST FLOOR
@@ -2633,11 +2632,9 @@
   addWallSeg(groundGroup, 0.5, 10.75, 8.2, 10.75, 0.45, wallGF, gfHallMat); // bed/kitchen divider
   addDoor(groundGroup, 8.4, 10.75, 2.7, -0.8, 6.8);
   addWallSeg(groundGroup, 11.75, 0.5, 11.75, 10.75, 0.45, wallGF, gfHallMat); // bed/wash+passage
-  addWallSeg(groundGroup, 12.0, 4.28, 20.5, 4.28, 0.4, wallGF, gfHallMat); // wash/toilet divider
+  // Wash divider wall with clean doorway (GF A.Toilet removed to extend Drg. Hall)
+  addWallSeg(groundGroup, 15.0, 4.28, 20.5, 4.28, 0.4, wallGF, gfHallMat);
   addDoor(groundGroup, 12.3, 4.28, 2.4, -0.45, 6.8);
-  addWallSeg(groundGroup, 14.8, 4.5, 14.8, 8.8, 0.4, wallGF, gfHallMat); // toilet left wall
-  addWallSeg(groundGroup, 14.8, 8.8, 20.5, 8.8, 0.4, wallGF, gfHallMat); // toilet front wall
-  addDoor(groundGroup, 14.8, 5.1, 2.3, -2.1, 6.8);
 
   // Staircase Ground Floor
   makeStaircase(groundGroup, 0.5, 19.25, 9.2, 7.2);
@@ -2667,13 +2664,14 @@
   // Ground Floor Furniture
   // Car
   makeCar(groundGroup, 14.8, 28.0);
-  // GF Drawing Hall L-sofa + coffee table + rug + TV
-  makeSofa(groundGroup, 19.0, 13.8, 5.4, 2.1, -Math.PI/2, true);
-  makeSofa(groundGroup, 16.5, 17.5, 3.6, 2.0, Math.PI, true);
-  makeCoffeeTable(groundGroup, 16.2, 14.2, 2.5, 1.6);
-  const gfRug = addBox(groundGroup, 5.8, 0.05, 5.6, 16.4, 0.21, 14.4, matRug, { cast: false });
+  // Extended GF Drawing Hall — kitchen walkway (Z=10.75..18.88) stays 100% open!
+  makeSofa(groundGroup, 19.1, 8.4, 6.2, 2.1, -Math.PI/2, true);
+  makeSofa(groundGroup, 17.6, 17.5, 4.0, 2.0, Math.PI, true);
+  makeCoffeeTable(groundGroup, 16.1, 8.3, 1.5, 2.8);
+  const gfRug = addBox(groundGroup, 5.4, 0.05, 6.2, 16.2, 0.21, 8.5, matRug, { cast: false });
   registerOpt('plantsRugs', gfRug);
-  makeTvUnit(groundGroup, 12.1, 14.0, 3.8, Math.PI/2);
+  // TV unit mounted flush on solid bedroom partition wall (facing right sofa directly)
+  makeTvUnit(groundGroup, 11.98, 8.0, 4.4, Math.PI/2);
 
   // GF Kitchen Counter (bottom wall along stair facing front)
   const gfKitGrp = new THREE.Group();
@@ -2702,14 +2700,15 @@
   makeAcUnit(groundGroup, 5.9, 7.2, 0.92, 0);
   makeArtFrame(groundGroup, 1.0, 4.5, 4.8, 2.2, 1.8, Math.PI/2, 0xc2926d);
 
-  // GF Toilet & Wash
-  makeToiletFixtures(groundGroup, 19.1, 6.5, -Math.PI/2, 16.4, 7.8, Math.PI);
+  // GF Wash utility (A.Toilet removed)
   makeWasher(groundGroup, 18.8, 2.1);
   makePlant(groundGroup, 1.7, 29.2, 1.05);
   makePlant(groundGroup, 19.3, 19.8, 0.95);
+  makePlant(groundGroup, 19.1, 14.8, 0.9);
   makePlant(groundGroup, 13.0, 2.1, 0.75);
 
-  addWarmLight(groundGroup, 15.8, 7.2, 14.2, 22, 0.5);
+  addWarmLight(groundGroup, 15.8, 7.2, 8.0, 20, 0.52);
+  addWarmLight(groundGroup, 15.8, 7.2, 14.8, 20, 0.45);
   addWarmLight(groundGroup, 6.0, 7.2, 5.5, 18, 0.45);
   addWarmLight(groundGroup, 5.5, 6.8, 15.2, 16, 0.4);
 
@@ -3191,7 +3190,7 @@
       master:  { pos: [16.5, yOff + 15, 16.5], target: [5.5, yOff + 2.4, 9.0] },
     };
     if (state.floorMode === 'ground' && preset === 'hall') {
-      presets.hall = { pos: [27, 14, 24], target: [15.5, 2.5, 14.0] };
+      presets.hall = { pos: [29, 16, 22], target: [15.5, 2.6, 10.6] };
     }
     if (state.floorMode === 'ground' && preset === 'kitchen') {
       presets.kitchen = { pos: [12, 14, 26], target: [5.5, 2.4, 15.5] };
