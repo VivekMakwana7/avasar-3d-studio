@@ -633,6 +633,7 @@
   }
   #scene-plan.floor-first { background: #0c172b; }
   #scene-plan.floor-ground { background: #09111d; }
+  #scene-plan.floor-duplex { background: #081224; }
   .plan-layout {
     position: absolute;
     inset: 0;
@@ -1513,6 +1514,7 @@
       <button class="nav-pill" data-nav="facade" type="button">Exterior</button>
       <button class="nav-pill" data-nav="first" type="button">First Floor</button>
       <button class="nav-pill" data-nav="ground" type="button">Ground Floor</button>
+      <button class="nav-pill" data-nav="duplex" type="button">Full G+1</button>
     </nav>
 
     <div class="nav-actions">
@@ -1573,6 +1575,7 @@
         <p>Hover or tap directly on the elevation, or choose a level card to slide out the photorealistic 3D cutaway floor plan.</p>
         <div class="facade-mini-actions">
           <button class="pill-btn" id="btn-replay-aerial" type="button">↻ Replay Aerial</button>
+          <button class="pill-btn" id="btn-view-duplex" type="button">Full G+1 Stack</button>
           <button class="pill-btn gold" id="btn-facade-tour" type="button">▶ Reel Auto Tour</button>
         </div>
       </div>
@@ -1808,15 +1811,16 @@
           label: 'Master Bed',
           name: 'Master Bedroom',
           dim: '11\'3" × 10\'0"',
-          sub: 'East Door Facing Kitchen · Attached Terrace',
-          img: './assets/ff_master_crop.jpg',
+          sub: '9\'-0" Off-White Ceiling · Thick Cream Walls',
+          img: './assets/ff_master.jpg',
           x: 43, y: 26, align: 'right',
-          preview: true,
-          desc: 'Cropped 3D dollhouse preview while the dedicated eye-level render awaits generation quota reset. Layout preserves the east doorway facing the planned Kitchen, herringbone oak floor, full wardrobe bay, and direct access to the rear open terrace & bath.',
+          preview: false,
+          desc: 'Dedicated eye-level render in your finalized Thick Cream (#d3c4a6) & Crisp Off-White (#f4f1ea) palette. Features chevron warm oak flooring, sliding oak wardrobe with overhead lofts, ivory bouclé headboard against a fluted Champagne Biscuit wall with brass sconces, oat-beige sheers, rear terrace door, and black-granite east doorway opening toward the planned Kitchen.',
           swatches: [
             { name: 'Thick Cream Wall', hex: '#d3c4a6' },
             { name: 'Off-White Ceiling', hex: '#f4f1ea' },
-            { name: 'Chevron Oak', hex: '#c4a27b' }
+            { name: 'Champagne Biscuit', hex: '#b59f78' },
+            { name: 'Chevron Oak', hex: '#a88864' }
           ]
         }
       ]
@@ -1828,8 +1832,8 @@
       planCaption: 'Ground Floor Cutaway · Extended 10 ft Hall',
       planImg: './assets/gf_plan.jpg',
       planAlt: 'Photorealistic Ground Floor 3D cutaway dollhouse with white SUV parking and extended living hall',
-      otherFloor: 'first',
-      otherLabel: 'First Floor →',
+      otherFloor: 'duplex',
+      otherLabel: 'Full G+1 →',
       stats: [
         { val: "21' × 37'", lbl: 'Plot Size' },
         { val: "10'-0\"", lbl: 'Ceiling' },
@@ -1858,18 +1862,19 @@
         {
           id: 'gf_kitchen',
           pin: 2,
-          label: 'Kitchen & Bed',
-          name: 'GF Kitchen & Bedroom',
-          dim: 'Kitchen + 1 Bed',
-          sub: 'Dog-Leg Stair Side · Rear Utility Wash',
-          img: './assets/gf_rear_crop.jpg',
+          label: 'GF Kitchen',
+          name: 'GF Modular Kitchen',
+          dim: 'L-Shaped · Sage & Oak',
+          sub: '10\'-0" Off-White Ceiling · Open Hall Walkway',
+          img: './assets/gf_kitchen.jpg',
           x: 42, y: 35, align: 'right',
-          preview: true,
-          desc: 'Cropped 3D dollhouse preview of the rear ground-floor zone showing the L-shaped sage modular kitchen, open stair walkway, and rear bedroom with panelled headboard and recessed lighting. Dedicated eye-level render can be added next or explored live in 3D.',
+          preview: false,
+          desc: 'Eye-level twilight view styled in your finalized Thick Cream (#d3c4a6) walls and Crisp Off-White (#f4f1ea) ceiling. Matte sage-green lower cabinets, pale oak uppers, Calacatta quartz counter, matte-black chimney & hob, under-cabinet LED subway backsplash, and an open unobstructed walkway straight into the extended 10-foot drawing hall.',
           swatches: [
-            { name: 'Sage Cabinets', hex: '#889c88' },
-            { name: 'Pale Oak', hex: '#c7a983' },
-            { name: 'Warm Walnut', hex: '#6c4b33' }
+            { name: 'Thick Cream Wall', hex: '#d3c4a6' },
+            { name: 'Off-White Ceiling', hex: '#f4f1ea' },
+            { name: 'Sage Cabinets', hex: '#7c8a79' },
+            { name: 'Pale Oak', hex: '#a88864' }
           ]
         },
         {
@@ -1878,15 +1883,16 @@
           label: 'GF Bedroom',
           name: 'GF Rear Bedroom',
           dim: '11\'3" × 10\'0"',
-          sub: 'Fluted Headboard · Wardrobe Wall',
-          img: './assets/gf_rear_crop.jpg',
+          sub: '10\'-0" Off-White Ceiling · Thick Cream Walls',
+          img: './assets/gf_bed.jpg',
           x: 49, y: 19, align: 'right',
-          preview: true,
-          desc: 'Preview vignette from the ground-floor 3D cutaway showcasing the quiet rear bedroom tucked behind the TV partition wall with warm sconce lighting, sheer drapes, wooden flooring, and built-in wardrobe alcove.',
+          preview: false,
+          desc: 'Calm twilight sanctuary tucked behind the TV partition wall: matte Thick Cream (#d3c4a6) walls with slim panelling, Crisp Off-White (#f4f1ea) tray ceiling with 3000K cove glow, lower fluted accent band, brushed-brass sconces, ivory bouclé bed, sliding walnut wardrobe with lofts, and oat-beige sheer curtains.',
           swatches: [
             { name: 'Thick Cream Wall', hex: '#d3c4a6' },
             { name: 'Off-White Ceiling', hex: '#f4f1ea' },
-            { name: 'Warm Oak Floor', hex: '#9b744f' }
+            { name: 'Champagne Biscuit', hex: '#b59f78' },
+            { name: 'Warm Oak Floor', hex: '#a88864' }
           ]
         },
         {
@@ -1904,24 +1910,114 @@
           swatches: []
         }
       ]
+    },
+    duplex: {
+      id: 'duplex',
+      kicker: 'Complete Residence · G+1 Stack',
+      title: 'Full G+1 Duplex',
+      planCaption: 'Stacked G+1 Cutaway · Thick Cream & Off-White',
+      planImg: './assets/duplex_plan.jpg',
+      planAlt: 'Photorealistic stacked G+1 duplex 3D cutaway showing both Ground Floor and First Floor on midnight-navy backdrop',
+      otherFloor: 'first',
+      otherLabel: 'First Floor →',
+      stats: [
+        { val: "21' × 37'", lbl: 'Plot Size' },
+        { val: "10' + 9'", lbl: 'GF / FF Ht' },
+        { val: '3 BHK', lbl: 'G+1 Total' }
+      ],
+      note: 'Exploded stacked cutaway uniting both floors in finalized Thick Cream (#d3c4a6) walls & Crisp Off-White (#f4f1ea) slab soffits: Ground Floor (SUV bay, floral CNC gates, extended 10 ft hall, sage kitchen & rear bed) stacked under First Floor (9 ft glass balcony, fluted walnut TV wall, planned kitchen & 2 bedrooms).',
+      rooms: [
+        {
+          id: 'duplex_ff',
+          pin: 1,
+          label: 'First Floor · 2BHK',
+          name: 'Open First Floor Cutaway',
+          dim: '9\'-0" Ceiling · 2BHK',
+          sub: 'Switch to detailed First Floor plan',
+          img: './assets/ff_plan.jpg',
+          x: 50, y: 31, align: 'left',
+          action: 'floor:first',
+          preview: false,
+          desc: '',
+          swatches: []
+        },
+        {
+          id: 'duplex_balcony',
+          pin: 2,
+          label: 'FF Balcony',
+          name: 'FF Twilight Balcony',
+          dim: '11\'7½" × 5\'0"',
+          sub: 'Cantilevered Glass Rail · Bistro Set',
+          img: './assets/ff_balcony.jpg',
+          x: 42, y: 49, align: 'right',
+          action: 'room:first:ff_balcony',
+          preview: false,
+          desc: '',
+          swatches: []
+        },
+        {
+          id: 'duplex_gf',
+          pin: 3,
+          label: 'Ground Floor · 1BHK+',
+          name: 'Open Ground Floor Cutaway',
+          dim: '10\'-0" Ceiling · Extended Hall',
+          sub: 'Switch to detailed Ground Floor plan',
+          img: './assets/gf_plan.jpg',
+          x: 57, y: 72, align: 'left',
+          action: 'floor:ground',
+          preview: false,
+          desc: '',
+          swatches: []
+        },
+        {
+          id: 'duplex_gates',
+          pin: 4,
+          label: 'SUV Bay & Gates',
+          name: 'Street Elevation & Gates',
+          dim: 'White Floral CNC Gates',
+          sub: 'Return to front twilight elevation',
+          img: './assets/facade.jpg',
+          x: 34, y: 76, align: 'right',
+          action: 'facade',
+          preview: false,
+          desc: '',
+          swatches: []
+        },
+        {
+          id: 'duplex_gf_kit',
+          pin: 5,
+          label: 'GF Kitchen',
+          name: 'GF Modular Kitchen',
+          dim: 'Sage & Oak · Open Walkway',
+          sub: 'Jump straight inside GF Kitchen',
+          img: './assets/gf_kitchen.jpg',
+          x: 58, y: 58, align: 'left',
+          action: 'room:ground:gf_kitchen',
+          preview: false,
+          desc: '',
+          swatches: []
+        }
+      ]
     }
   };
 
   /* ====== Auto-Tour Reel Sequence ====== */
   const TOUR_STEPS = [
-    { kind: 'intro', duration: 2900, label: 'Aerial Twilight Overview' },
-    { kind: 'facade', duration: 2400, label: 'Front Street Elevation', highlight: 'first' },
-    { kind: 'plan', floor: 'first', duration: 2500, label: 'First Floor · 3D Cutaway' },
-    { kind: 'room', floor: 'first', roomId: 'ff_hall', duration: 3100, label: 'FF · Drg. Hall & TV Wall' },
-    { kind: 'room', floor: 'first', roomId: 'ff_kitchen', duration: 3100, label: 'FF · Planned Kitchen' },
-    { kind: 'room', floor: 'first', roomId: 'ff_child', duration: 2700, label: 'FF · Child / Guest Bed' },
-    { kind: 'room', floor: 'first', roomId: 'ff_bath', duration: 2700, label: 'FF · Spa Bath & Vanity' },
-    { kind: 'room', floor: 'first', roomId: 'ff_balcony', duration: 2900, label: 'FF · Twilight Balcony' },
-    { kind: 'room', floor: 'first', roomId: 'ff_master', duration: 2100, label: 'FF · Master Bed (Preview)' },
-    { kind: 'facade', duration: 1500, label: 'Descending to Ground Level', highlight: 'ground' },
-    { kind: 'plan', floor: 'ground', duration: 2400, label: 'Ground Floor · 3D Cutaway' },
-    { kind: 'room', floor: 'ground', roomId: 'gf_hall', duration: 3100, label: 'GF · Extended 10ft Hall' },
-    { kind: 'room', floor: 'ground', roomId: 'gf_kitchen', duration: 2100, label: 'GF · Kitchen & Bed (Preview)' },
+    { kind: 'intro', duration: 2800, label: 'Aerial Twilight Overview' },
+    { kind: 'facade', duration: 2300, label: 'Front Street Elevation', highlight: 'first' },
+    { kind: 'plan', floor: 'duplex', duration: 2800, label: 'Full G+1 · Stacked Cutaway' },
+    { kind: 'plan', floor: 'first', duration: 2400, label: 'First Floor · 3D Cutaway' },
+    { kind: 'room', floor: 'first', roomId: 'ff_hall', duration: 2900, label: 'FF · Drg. Hall & TV Wall' },
+    { kind: 'room', floor: 'first', roomId: 'ff_kitchen', duration: 2900, label: 'FF · Planned Kitchen' },
+    { kind: 'room', floor: 'first', roomId: 'ff_child', duration: 2600, label: 'FF · Child / Guest Bed' },
+    { kind: 'room', floor: 'first', roomId: 'ff_bath', duration: 2600, label: 'FF · Spa Bath & Vanity' },
+    { kind: 'room', floor: 'first', roomId: 'ff_balcony', duration: 2800, label: 'FF · Twilight Balcony' },
+    { kind: 'room', floor: 'first', roomId: 'ff_master', duration: 2900, label: 'FF · Master Bedroom' },
+    { kind: 'facade', duration: 1400, label: 'Descending to Ground Level', highlight: 'ground' },
+    { kind: 'plan', floor: 'ground', duration: 2300, label: 'Ground Floor · 3D Cutaway' },
+    { kind: 'room', floor: 'ground', roomId: 'gf_hall', duration: 2900, label: 'GF · Extended 10ft Hall' },
+    { kind: 'room', floor: 'ground', roomId: 'gf_kitchen', duration: 2900, label: 'GF · Modular Kitchen' },
+    { kind: 'room', floor: 'ground', roomId: 'gf_bed', duration: 2800, label: 'GF · Rear Bedroom' },
     { kind: 'facade', duration: 0, label: 'Tour Complete · Select Any Floor' }
   ];
 
@@ -2014,7 +2110,7 @@
       const target = pill.dataset.nav;
       const active =
         (target === 'facade' && (state.scene === 'facade' || state.scene === 'intro')) ||
-        ((target === 'first' || target === 'ground') && (state.scene === 'plan' || state.scene === 'room') && state.floor === target);
+        ((target === 'first' || target === 'ground' || target === 'duplex') && (state.scene === 'plan' || state.scene === 'room') && state.floor === target);
       pill.classList.toggle('active', active);
     });
   }
@@ -2100,7 +2196,8 @@
 
   const FLOOR_CROP = {
     first: { cx: 50, cy: 50, wPct: 54, hPct: 90 },
-    ground: { cx: 50, cy: 50, wPct: 68, hPct: 92 }
+    ground: { cx: 50, cy: 50, wPct: 68, hPct: 92 },
+    duplex: { cx: 50, cy: 50, wPct: 64, hPct: 92 }
   };
 
   function fitDollhouse(floorId) {
@@ -2142,6 +2239,7 @@
     const floor = FLOORS[floorId];
     scenes.plan.classList.toggle('floor-first', floorId === 'first');
     scenes.plan.classList.toggle('floor-ground', floorId === 'ground');
+    scenes.plan.classList.toggle('floor-duplex', floorId === 'duplex');
     els.dollhouseImg.src = floor.planImg;
     els.dollhouseImg.alt = floor.planAlt;
     els.planKicker.textContent = floor.planCaption;
@@ -2151,8 +2249,9 @@
     fitDollhouse(floorId);
     els.btnSwitchFloor.textContent = floor.otherLabel;
     els.btnSwitchFloor.dataset.targetFloor = floor.otherFloor;
-    els.mobileSpecLabel.textContent = `${floor.title} · Rooms`;
-    els.mobileSpecCount.textContent = String(floor.rooms.filter((r) => !r.action).length);
+    els.mobileSpecLabel.textContent = floorId === 'duplex' ? 'G+1 Stack · Views' : `${floor.title} · Rooms`;
+    const viewableCnt = floor.rooms.filter((r) => !r.action).length;
+    els.mobileSpecCount.textContent = String(viewableCnt || floor.rooms.length);
 
     els.specStats.innerHTML = floor.stats.map((st) => `
       <div class="stat-cell">
@@ -2205,6 +2304,11 @@
           stopTour();
           if (room.action === 'facade') {
             diveToFacade('ground');
+          } else if (room.action && room.action.startsWith('floor:')) {
+            revealFloor(room.action.slice(6));
+          } else if (room.action && room.action.startsWith('room:')) {
+            const [, tf, tr] = room.action.split(':');
+            openRoom(tf, tr, true);
           } else {
             openRoom(floorId, room.id);
           }
@@ -2448,6 +2552,7 @@
   $('btn-enter-facade').addEventListener('click', () => { stopTour(); diveToFacade(); });
   $('btn-intro-tour').addEventListener('click', () => startTour());
   $('btn-replay-aerial').addEventListener('click', () => { stopTour(); playIntro(true); });
+  $('btn-view-duplex').addEventListener('click', () => { stopTour(); revealFloor('duplex'); });
   $('btn-facade-tour').addEventListener('click', () => startTour());
   $('btn-auto-tour').addEventListener('click', () => (state.tourActive ? stopTour() : startTour()));
   $('btn-share').addEventListener('click', async () => {
@@ -2536,7 +2641,8 @@
       './assets/aerial.jpg',
       './assets/facade.jpg',
       './assets/ff_plan.jpg',
-      './assets/gf_plan.jpg'
+      './assets/gf_plan.jpg',
+      './assets/duplex_plan.jpg'
     ]);
     Object.values(FLOORS).forEach((f) => f.rooms.forEach((r) => urls.add(r.img)));
     urls.forEach((u) => {
