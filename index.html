@@ -628,12 +628,15 @@
 
   /* ====== SCENE 3: 3D CUTAWAY DOLLHOUSE FLOOR PLAN ====== */
   #scene-plan {
-    background:
-      radial-gradient(ellipse 68% 68% at 44% 50%, #10254d 0%, #09152e 58%, #050c1b 100%);
+    background: #0c172b;
+    transition: opacity 0.85s var(--ease-cine), visibility 0.85s linear, background-color 0.6s ease;
   }
+  #scene-plan.floor-first { background: #0c172b; }
+  #scene-plan.floor-ground { background: #09111d; }
   .plan-layout {
     position: absolute;
     inset: 0;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -644,20 +647,20 @@
     position: relative;
     width: 100%;
     height: 100%;
-    display: grid;
-    place-items: center;
+    overflow: hidden;
     perspective: 1500px;
   }
-  /* Locked 16:9 wrapper keeps percent hotspot coordinates glued to exact pixels at any viewport */
+  /* Explicitly sized 16:9 wrapper (computed in JS) avoids iOS Safari grid+aspect-ratio overflow and keeps pins locked */
   .dollhouse-frame {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    width: min(100%, calc((100dvh - 110px) * 16 / 9));
-    max-height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
     transform-origin: center center;
-    transform: rotateX(26deg) translateY(72px) scale(0.84);
+    transform: rotateX(22deg) translateY(56px) scale(0.86);
     opacity: 0;
-    transition: transform 1.05s var(--ease-cine), opacity 0.75s ease;
+    transition: transform 0.95s var(--ease-cine), opacity 0.7s ease;
     will-change: transform, opacity;
   }
   #scene-plan.active .dollhouse-frame {
@@ -665,20 +668,19 @@
     opacity: 1;
   }
   #scene-plan.entering-room .dollhouse-frame {
-    transform: scale(1.42) translateZ(0);
+    transform: scale(1.38) translateZ(0);
     opacity: 0;
-    transition: transform 0.65s cubic-bezier(0.55, 0.06, 0.35, 1), opacity 0.55s ease;
+    transition: transform 0.6s cubic-bezier(0.55, 0.06, 0.35, 1), opacity 0.5s ease;
   }
   .dollhouse-img {
     width: 100%;
     height: 100%;
     display: block;
-    object-fit: contain;
-    border-radius: 18px;
-    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.45));
-    /* Softly blend edge navy seamlessly into stage background */
-    -webkit-mask-image: radial-gradient(ellipse 92% 96% at 50% 50%, #000 72%, transparent 100%);
-    mask-image: radial-gradient(ellipse 92% 96% at 50% 50%, #000 72%, transparent 100%);
+    object-fit: cover;
+    pointer-events: none;
+    /* Feather image corners seamlessly into matching navy stage */
+    -webkit-mask-image: radial-gradient(ellipse 84% 92% at 50% 50%, #000 62%, transparent 100%);
+    mask-image: radial-gradient(ellipse 84% 92% at 50% 50%, #000 62%, transparent 100%);
   }
 
   /* Interactive Room Pins */
@@ -1296,28 +1298,24 @@
     .fc-arrow { width: 20px; height: 20px; font-size: 10px; }
     .floor-zone { left: 6%; width: 88%; }
 
-    /* Mobile dollhouse stage unobstructed above bottom sheet pill */
+    /* Mobile dollhouse stage unobstructed above caption + bottom sheet pill */
     .plan-layout {
-      padding: calc(64px + env(safe-area-inset-top, 0px)) 8px calc(78px + env(safe-area-inset-bottom, 0px)) 8px;
+      padding: calc(60px + env(safe-area-inset-top, 0px)) 6px calc(114px + env(safe-area-inset-bottom, 0px)) 6px;
     }
-    .dollhouse-frame {
-      width: 100%;
-      max-height: 100%;
-    }
-    .room-pin { padding: 3px 7px 3px 3px; gap: 4px; }
-    .room-pin.align-left { padding: 3px 3px 3px 7px; }
-    .pin-num { width: 19px; height: 19px; font-size: 9.5px; }
-    .pin-label { font-size: 9px; }
+    .room-pin { padding: 2.5px 6px 2.5px 2.5px; gap: 4px; max-width: 152px; }
+    .room-pin.align-left { padding: 2.5px 2.5px 2.5px 6px; }
+    .pin-num { width: 18px; height: 18px; font-size: 9px; }
+    .pin-label { font-size: 8.6px; overflow: hidden; text-overflow: ellipsis; }
     .pin-preview-tag { display: none; }
 
     .plan-caption {
       left: 14px;
       right: 14px;
-      bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       max-width: none;
       text-align: center;
     }
-    .plan-caption .pc-hint { font-size: 10.5px; }
+    .plan-caption .pc-hint { font-size: 10.2px; }
 
     .mobile-spec-toggle { display: inline-flex; }
     .spec-card {
@@ -1371,8 +1369,10 @@
     .tour-label { font-size: 9.5px; }
   }
 
-  @media (max-width: 440px) {
-    .brand-name { max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+  .bn-short { display: none; }
+  @media (max-width: 480px) {
+    .bn-full { display: none; }
+    .bn-short { display: inline; }
     .pill-btn.hide-xs { display: none; }
   }
 </style>
@@ -1389,7 +1389,7 @@
     <button class="brand" id="btn-brand" type="button" title="Replay Aerial Intro">
       <span class="brand-monogram">A</span>
       <span class="brand-copy">
-        <span class="brand-name">Avasar Bunglows</span>
+        <span class="brand-name"><span class="bn-full">Avasar Bunglows</span><span class="bn-short">Avasar</span></span>
         <span class="brand-sub">21'-0" × 37'-0" · G+1 Duplex</span>
       </span>
     </button>
@@ -1483,7 +1483,7 @@
   <!-- SCENE 3: PHOTOREALISTIC 3D CUTAWAY DOLLHOUSE -->
   <section class="scene" id="scene-plan" aria-label="3D cutaway floor plan">
     <div class="plan-layout">
-      <div class="dollhouse-stage">
+      <div class="dollhouse-stage" id="dollhouse-stage">
         <div class="dollhouse-frame" id="dollhouse-frame">
           <img class="dollhouse-img" id="dollhouse-img" src="./assets/ff_plan.jpg" alt="Photorealistic 3D cutaway floor plan" />
           <div class="pin-layer" id="pin-layer"></div>
@@ -1835,6 +1835,8 @@
     facadeFrame: $('facade-frame'),
     zoneFirst: $('zone-first'),
     zoneGround: $('zone-ground'),
+    dollhouseStage: $('dollhouse-stage'),
+    dollhouseFrame: $('dollhouse-frame'),
     dollhouseImg: $('dollhouse-img'),
     pinLayer: $('pin-layer'),
     planKicker: $('plan-kicker'),
@@ -1901,6 +1903,9 @@
     if (name !== 'plan') {
       scenes.plan.classList.remove('entering-room');
       closeMobileSpec();
+    } else {
+      fitDollhouse(state.floor);
+      requestAnimationFrame(() => fitDollhouse(state.floor));
     }
     updateNavHighlight();
   }
@@ -1962,14 +1967,57 @@
     }
   }
 
+  const FLOOR_CROP = {
+    first: { cx: 50, cy: 50, wPct: 54, hPct: 90 },
+    ground: { cx: 50, cy: 50, wPct: 68, hPct: 92 }
+  };
+
+  function fitDollhouse(floorId) {
+    const stage = els.dollhouseStage;
+    const frame = els.dollhouseFrame;
+    if (!stage || !frame || !stage.getBoundingClientRect) return;
+    const rect = stage.getBoundingClientRect();
+    const sw = rect.width;
+    const sh = rect.height;
+    if (!sw || !sh) return;
+
+    const aspect = 16 / 9;
+    let fw, fh, left, top;
+
+    if (sw / sh <= 1.2) {
+      // Portrait/narrow screens: zoom frame cleanly around the house footprint so it fills the phone dead-center
+      const crop = FLOOR_CROP[floorId] || FLOOR_CROP.first;
+      const byW = (sw * 0.96) / (crop.wPct / 100);
+      const byH = ((sh * 0.94) / (crop.hPct / 100)) * aspect;
+      fw = Math.min(byW, byH);
+      fh = fw / aspect;
+      left = (sw / 2) - (fw * crop.cx / 100);
+      top = (sh / 2) - (fh * crop.cy / 100);
+    } else {
+      // Landscape/desktop: fit full 16:9 dollhouse neatly inside stage, dead-center
+      fw = Math.min(sw, sh * aspect);
+      fh = fw / aspect;
+      left = (sw - fw) / 2;
+      top = (sh - fh) / 2;
+    }
+
+    frame.style.width = `${fw.toFixed(1)}px`;
+    frame.style.height = `${fh.toFixed(1)}px`;
+    frame.style.left = `${left.toFixed(1)}px`;
+    frame.style.top = `${top.toFixed(1)}px`;
+  }
+
   function renderPlan(floorId) {
     const floor = FLOORS[floorId];
+    scenes.plan.classList.toggle('floor-first', floorId === 'first');
+    scenes.plan.classList.toggle('floor-ground', floorId === 'ground');
     els.dollhouseImg.src = floor.planImg;
     els.dollhouseImg.alt = floor.planAlt;
     els.planKicker.textContent = floor.planCaption;
     els.specKicker.textContent = floor.kicker;
     els.specTitle.textContent = floor.title;
     els.specNote.textContent = floor.note;
+    fitDollhouse(floorId);
     els.btnSwitchFloor.textContent = floor.otherLabel;
     els.btnSwitchFloor.dataset.targetFloor = floor.otherFloor;
     els.mobileSpecLabel.textContent = `${floor.title} · Rooms`;
@@ -2348,6 +2396,8 @@
   /* ====== Init ====== */
   renderPlan('first');
   updateNavHighlight();
+  window.addEventListener('resize', () => fitDollhouse(state.floor), { passive: true });
+  window.addEventListener('orientationchange', () => setTimeout(() => fitDollhouse(state.floor), 120), { passive: true });
   // Start automated aerial -> front facade dive unless reduced motion prefers landing on facade
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) {
