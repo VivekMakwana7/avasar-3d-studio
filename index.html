@@ -1369,10 +1369,36 @@
     .tour-label { font-size: 9.5px; }
   }
 
-  .bn-short { display: none; }
+  .bn-short, .lbl-short { display: none; }
+  .pill-btn.icon-pill { gap: 6px; padding: 8px 12px; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(16px);
+    z-index: 95;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--navy-card-strong);
+    border: 1px solid var(--glass-border-strong);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-lg);
+    color: var(--white);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.3s var(--ease-cine);
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   @media (max-width: 480px) {
-    .bn-full { display: none; }
-    .bn-short { display: inline; }
+    .bn-full, .lbl-full { display: none; }
+    .bn-short, .lbl-short { display: inline; }
+    .pill-btn.icon-pill { padding: 7px 9px; }
     .pill-btn.hide-xs { display: none; }
   }
 </style>
@@ -1401,8 +1427,12 @@
     </nav>
 
     <div class="nav-actions">
-      <button class="pill-btn gold" id="btn-auto-tour" type="button" title="Play full reel-style animated tour">▶ Auto Tour</button>
-      <a class="pill-btn" href="./studio.html" title="Open interactive Three.js color &amp; material editor">Live 3D Editor</a>
+      <button class="pill-btn gold" id="btn-auto-tour" type="button" title="Play full reel-style animated tour"><span class="lbl-full">▶ Auto Tour</span><span class="lbl-short">▶ Tour</span></button>
+      <button class="pill-btn icon-pill" id="btn-share" type="button" title="Share Avasar Bunglows showcase" aria-label="Share showcase">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span class="lbl-full">Share</span>
+      </button>
+      <a class="pill-btn" href="./studio.html" title="Open interactive Three.js color &amp; material editor"><span class="lbl-full">Live 3D Editor</span><span class="lbl-short">3D</span></a>
     </div>
   </header>
 
@@ -1566,6 +1596,9 @@
       </div>
     </div>
   </section>
+
+  <!-- Floating Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
 <script>
@@ -1588,7 +1621,7 @@
         { val: "9'-0\"", lbl: 'Ceiling' },
         { val: '2 BHK', lbl: 'Config' }
       ],
-      note: 'True UP/DN staircase with framed east entrance door. Half-height fluted walnut TV partition aligns flush with G. Toilet — toilet entry is solely from the Kitchen-side washing area, with a backlit oval mirror & console wall facing the Hall.',
+      note: 'True UP/DN staircase with framed east entrance door. Half-height fluted walnut TV partition aligns flush with G. Toilet — toilet entry is solely from the Kitchen-side washing area, with a backlit oval mirror & console wall facing the Hall. Finalized paint: Thick Cream (#d3c4a6) walls & Crisp Off-White (#f4f1ea) ceiling.',
       rooms: [
         {
           id: 'ff_hall',
@@ -1596,15 +1629,15 @@
           label: 'Drg. Hall & TV',
           name: 'Drg. Hall & TV Wall',
           dim: '10\'10½" × 13\'10½"',
-          sub: '9\'-0" Ceiling · Fluted Walnut & Brass',
+          sub: '9\'-0" Ceiling · Fluted Walnut & Thick Cream',
           img: './assets/ff_hall.jpg',
           x: 60, y: 61, align: 'left',
           preview: false,
           desc: 'Direct renovation of your first-floor site view: dark walnut full-width portal, half-height fluted TV partition replacing the pooja area, aligned slatted mirror & marble console wall on the left, curved cream bouclé seating, and open sightlines into the sage-and-oak kitchen.',
           swatches: [
+            { name: 'Thick Cream Wall', hex: '#d3c4a6' },
+            { name: 'Off-White Ceiling', hex: '#f4f1ea' },
             { name: 'Fluted Walnut', hex: '#5c3c28' },
-            { name: 'Warm Ivory', hex: '#efe8db' },
-            { name: 'Calacatta Cream', hex: '#e5dfd3' },
             { name: '3000K Cove LED', hex: '#f4c67a' }
           ]
         },
@@ -1632,16 +1665,16 @@
           label: 'Child Bed',
           name: 'Child / Guest Bedroom',
           dim: '9\'0" × 10\'0"',
-          sub: 'Oak Wardrobe · Sage Accent & Study Desk',
+          sub: 'Oak Wardrobe · Thick Cream & Sage Accent',
           img: './assets/ff_child.jpg',
           x: 41, y: 74, align: 'right',
           preview: false,
           desc: 'Serene guest and child bedroom with door aligned beside the staircase wall (preserving the generous front-wall space). Features sliding oak wardrobes, a fluted sage headboard band with botanical art, sheer twilight drapes, and a compact study corner.',
           swatches: [
+            { name: 'Thick Cream Wall', hex: '#d3c4a6' },
+            { name: 'Off-White Ceiling', hex: '#f4f1ea' },
             { name: 'Natural Oak', hex: '#c4a47e' },
-            { name: 'Muted Sage', hex: '#a5b5a2' },
-            { name: 'Bouclé Linen', hex: '#ded7cb' },
-            { name: 'Brushed Brass', hex: '#c9a66b' }
+            { name: 'Muted Sage', hex: '#a5b5a2' }
           ]
         },
         {
@@ -1692,9 +1725,9 @@
           preview: true,
           desc: 'Cropped 3D dollhouse preview while the dedicated eye-level render awaits generation quota reset. Layout preserves the east doorway facing the planned Kitchen, herringbone oak floor, full wardrobe bay, and direct access to the rear open terrace & bath.',
           swatches: [
-            { name: 'Chevron Oak', hex: '#c4a27b' },
-            { name: 'Warm Taupe', hex: '#b8aa98' },
-            { name: 'White Plaster', hex: '#f0ece5' }
+            { name: 'Thick Cream Wall', hex: '#d3c4a6' },
+            { name: 'Off-White Ceiling', hex: '#f4f1ea' },
+            { name: 'Chevron Oak', hex: '#c4a27b' }
           ]
         }
       ]
@@ -1713,7 +1746,7 @@
         { val: "10'-0\"", lbl: 'Ceiling' },
         { val: '1 BHK+', lbl: 'SUV Bay' }
       ],
-      note: 'Ground floor A. Toilet removed to create one expansive 10 ft drawing hall. TV wall sits on the solid bedroom partition — keeping the kitchen walkway completely open. Covered bay holds a full-size SUV beside the dog-leg staircase.',
+      note: 'Ground floor A. Toilet removed to create one expansive 10 ft drawing hall. TV wall sits on the solid bedroom partition — keeping the kitchen walkway completely open. Covered bay holds a full-size SUV beside the dog-leg staircase. Finalized paint: Thick Cream (#d3c4a6) walls & Crisp Off-White (#f4f1ea) ceiling.',
       rooms: [
         {
           id: 'gf_hall',
@@ -1721,15 +1754,15 @@
           label: 'Extended Hall',
           name: 'GF Extended Drg. Hall',
           dim: '9\'0" × 14\'4½"',
-          sub: '10\'-0" Ceiling · Open Kitchen Sightline',
+          sub: '10\'-0" Off-White Ceiling · Thick Cream Walls',
           img: './assets/gf_hall.jpg',
           x: 63, y: 48, align: 'left',
           preview: false,
           desc: 'Spacious 10-foot ceiling hall gained by removing the ground floor toilet. Full-height fluted walnut TV wall with cantilevered marble console sits cleanly on the bedroom wall so the walkway straight to the sage-and-oak kitchen stays wide open.',
           swatches: [
+            { name: 'Thick Cream Wall', hex: '#d3c4a6' },
+            { name: 'Off-White Ceiling', hex: '#f4f1ea' },
             { name: 'Fluted Walnut', hex: '#634029' },
-            { name: 'Marble Floor', hex: '#e6ded0' },
-            { name: 'Linen Sofa', hex: '#d7cec0' },
             { name: 'Sage Kitchen', hex: '#7c8f7c' }
           ]
         },
@@ -1762,9 +1795,9 @@
           preview: true,
           desc: 'Preview vignette from the ground-floor 3D cutaway showcasing the quiet rear bedroom tucked behind the TV partition wall with warm sconce lighting, sheer drapes, wooden flooring, and built-in wardrobe alcove.',
           swatches: [
-            { name: 'Warm Oak Floor', hex: '#9b744f' },
-            { name: 'Ivory Moulding', hex: '#efe8db' },
-            { name: 'Brass Sconce', hex: '#d4ad70' }
+            { name: 'Thick Cream Wall', hex: '#d3c4a6' },
+            { name: 'Off-White Ceiling', hex: '#f4f1ea' },
+            { name: 'Warm Oak Floor', hex: '#9b744f' }
           ]
         },
         {
@@ -1787,19 +1820,19 @@
 
   /* ====== Auto-Tour Reel Sequence ====== */
   const TOUR_STEPS = [
-    { kind: 'intro', duration: 3200, label: 'Aerial Twilight Overview' },
-    { kind: 'facade', duration: 2800, label: 'Front Street Elevation', highlight: 'first' },
-    { kind: 'plan', floor: 'first', duration: 3000, label: 'First Floor · 3D Cutaway' },
-    { kind: 'room', floor: 'first', roomId: 'ff_hall', duration: 3600, label: 'FF · Drg. Hall & TV Wall' },
-    { kind: 'room', floor: 'first', roomId: 'ff_kitchen', duration: 3600, label: 'FF · Planned Kitchen' },
-    { kind: 'room', floor: 'first', roomId: 'ff_child', duration: 3100, label: 'FF · Child / Guest Bed' },
-    { kind: 'room', floor: 'first', roomId: 'ff_bath', duration: 3100, label: 'FF · Spa Bath & Vanity' },
-    { kind: 'room', floor: 'first', roomId: 'ff_balcony', duration: 3300, label: 'FF · Twilight Balcony' },
-    { kind: 'room', floor: 'first', roomId: 'ff_master', duration: 2800, label: 'FF · Master Bed (Preview)' },
-    { kind: 'facade', duration: 1900, label: 'Descending to Ground Level', highlight: 'ground' },
-    { kind: 'plan', floor: 'ground', duration: 2800, label: 'Ground Floor · 3D Cutaway' },
-    { kind: 'room', floor: 'ground', roomId: 'gf_hall', duration: 3600, label: 'GF · Extended 10ft Hall' },
-    { kind: 'room', floor: 'ground', roomId: 'gf_kitchen', duration: 2800, label: 'GF · Kitchen & Bed (Preview)' },
+    { kind: 'intro', duration: 2900, label: 'Aerial Twilight Overview' },
+    { kind: 'facade', duration: 2400, label: 'Front Street Elevation', highlight: 'first' },
+    { kind: 'plan', floor: 'first', duration: 2500, label: 'First Floor · 3D Cutaway' },
+    { kind: 'room', floor: 'first', roomId: 'ff_hall', duration: 3100, label: 'FF · Drg. Hall & TV Wall' },
+    { kind: 'room', floor: 'first', roomId: 'ff_kitchen', duration: 3100, label: 'FF · Planned Kitchen' },
+    { kind: 'room', floor: 'first', roomId: 'ff_child', duration: 2700, label: 'FF · Child / Guest Bed' },
+    { kind: 'room', floor: 'first', roomId: 'ff_bath', duration: 2700, label: 'FF · Spa Bath & Vanity' },
+    { kind: 'room', floor: 'first', roomId: 'ff_balcony', duration: 2900, label: 'FF · Twilight Balcony' },
+    { kind: 'room', floor: 'first', roomId: 'ff_master', duration: 2100, label: 'FF · Master Bed (Preview)' },
+    { kind: 'facade', duration: 1500, label: 'Descending to Ground Level', highlight: 'ground' },
+    { kind: 'plan', floor: 'ground', duration: 2400, label: 'Ground Floor · 3D Cutaway' },
+    { kind: 'room', floor: 'ground', roomId: 'gf_hall', duration: 3100, label: 'GF · Extended 10ft Hall' },
+    { kind: 'room', floor: 'ground', roomId: 'gf_kitchen', duration: 2100, label: 'GF · Kitchen & Bed (Preview)' },
     { kind: 'facade', duration: 0, label: 'Tour Complete · Select Any Floor' }
   ];
 
@@ -1865,10 +1898,19 @@
     tourProgressBar: $('tour-progress-bar'),
     tourHud: $('tour-hud'),
     tourLabel: $('tour-label'),
-    btnTourPause: $('btn-tour-pause')
+    btnTourPause: $('btn-tour-pause'),
+    toast: $('toast')
   };
 
   /* ====== Utility ====== */
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2400);
+  }
   function clearTimers() {
     if (state.introAutoTimer) { clearTimeout(state.introAutoTimer); state.introAutoTimer = null; }
     if (state.transitionTimer) { clearTimeout(state.transitionTimer); state.transitionTimer = null; }
@@ -2185,7 +2227,7 @@
     state.tourIndex = 0;
     state.elapsedBeforeStep = 0;
     els.btnAutoTour.classList.add('tour-active');
-    els.btnAutoTour.textContent = '◼ Stop Tour';
+    els.btnAutoTour.innerHTML = '<span class="lbl-full">◼ Stop Tour</span><span class="lbl-short">◼ Stop</span>';
     els.tourProgress.classList.add('visible');
     els.tourHud.classList.add('visible');
     els.tourHud.classList.remove('paused');
@@ -2200,7 +2242,7 @@
     state.tourActive = false;
     state.tourPaused = false;
     els.btnAutoTour.classList.remove('tour-active');
-    els.btnAutoTour.textContent = '▶ Auto Tour';
+    els.btnAutoTour.innerHTML = '<span class="lbl-full">▶ Auto Tour</span><span class="lbl-short">▶ Tour</span>';
     els.tourProgress.classList.remove('visible');
     els.tourHud.classList.remove('visible', 'paused');
     els.tourProgressBar.style.width = '0%';
@@ -2318,6 +2360,27 @@
   $('btn-replay-aerial').addEventListener('click', () => { stopTour(); playIntro(true); });
   $('btn-facade-tour').addEventListener('click', () => startTour());
   $('btn-auto-tour').addEventListener('click', () => (state.tourActive ? stopTour() : startTour()));
+  $('btn-share').addEventListener('click', async () => {
+    const shareData = {
+      title: 'Avasar Bunglows — Cinematic 3D Showcase',
+      text: "Explore Avasar Bunglows (21'-0\" × 37'-0\" G+1 Duplex) in Thick Cream & Off-White!",
+      url: window.location.href
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      showToast('Showcase link copied!');
+    } catch {
+      showToast('Copy link from your address bar');
+    }
+  });
   $('btn-tour-pause').addEventListener('click', () => toggleTourPause());
   $('btn-tour-stop').addEventListener('click', () => stopTour());
 
