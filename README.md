@@ -1,10 +1,12 @@
-# Avasar Bunglows — Interactive 3D Human Eye-Level Home Studio
+# Avasar Bunglows — Cinematic Architectural Showcase & Live 3D Studio
 
-Self-contained Three.js 3D architectural floor plan viewer & interior decorator studio for the **21'-0" × 37'-0" G+1 Duplex** (GF `10'-0"`, FF `9'-0"`).
+Interactive architectural showcase and Three.js interior renovation studio for the **21'-0" × 37'-0" G+1 Duplex** (GF `10'-0"`, FF `9'-0"`).
 
-## Key Features
-- **Tap any room → Human Eye-Level View (`5'-4"`):** All **14 rooms + 3 signature spots (17 total)** feature smooth fly-in, **full 360° drag-to-look**, wheel/pinch zoom, **2–3 curated hero angle buttons**, and **floating doorway hotspot arrows** (`→ Kitchen`, `→ Balcony`, `→ Master Bed`, etc.) to walk directly between adjacent rooms.
-- **Auto False Ceilings & Designer Details:** Gypsum tray false ceilings with **3000K/4000K/6000K LED cove strips, recessed spotlights, and spinning ceiling fans** appear automatically inside Eye View and hide cleanly in Dollhouse/Top Plan view. Includes sheer & drape curtains, skirting boards, framed abstract art, subway tile kitchen backsplashes, under-cabinet LEDs, glass bathroom shower partitions, brass rain showers, towel racks, and wall sconces.
-- **Independent Per-Room Customization:** Every room gets **3 curated designer palettes** (starting in **Modern Indian Luxe**), independent flooring, wall & accent wall paint, furniture/cabinet color, wood finish, curtains/rugs/textiles, cove temperature, and light brightness slider.
-- **Planned First Floor Kitchen Layout Switcher:** Toggle live between **L-Shaped**, **Straight**, **Parallel / Island** (with brass pendants), and **Empty Room**.
-- **Auto-Save, Saved Looks & Share Links:** Edits persist automatically in `localStorage`. Save named options to compare side-by-side, share a `#design=...` link with family, export JSON, copy a full designer summary, or save a PNG snapshot.
+## Two Complementary Experiences
+1. **Cinematic Reel Showcase (`index.html`)** — Twilight aerial-to-facade intro animation, interactive front-elevation floor selector, 3D floor-plate reveal transition onto midnight-navy photorealistic cutaway dollhouses, clickable room pins, full-bleed eye-level interior renders with subtle Ken Burns parallax & material swatches, swipe/keyboard navigation, and a screen-recordable **Auto Tour** reel mode.
+   - *Note:* First Floor Master Bed and Ground Floor Kitchen/Bedroom currently display clearly badged cropped 3D dollhouse previews (`ff_master_crop.jpg`, `gf_rear_crop.jpg`) until dedicated eye-level renders are generated.
+2. **Live 3D Color & Material Studio (`studio.html`)** — Full interactive Three.js floor plan & 360° human eye-level (`5'-4"`) renovator with all **14 rooms + 3 signature spots (17 total)**, doorway hotspots, auto false ceilings & fans, independent per-room palettes, 4-mode planned FF kitchen switcher (`L-Shaped`, `Straight`, `Parallel / Island`, `Empty`), `localStorage` auto-save, `#design=...` share links, PNG export, and mobile bottom-sheet drawer.
+
+## Layout Highlights
+- **Ground Floor (`10'-0"`):** `A. Toilet` removed to extend `Drg. Hall`; TV wall mounted on solid bedroom partition (kitchen walkway clear); covered SUV bay with white floral CNC gates.
+- **First Floor (`9'-0"`):** True `UP/DN` staircase with east main entrance door; `Child Bed` door hugging stair wall; `Master Bed` door facing planned L-shaped sage-and-oak `Kitchen`; `G. Toilet` aligned flush with fluted walnut TV partition and entered strictly from the Kitchen-side washing area (solid backlit oval mirror & console wall faces Hall).
