@@ -52,7 +52,8 @@
   .room-label.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
   .room-label .rl-name { font-size: 10px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.2; }
   .room-label .rl-dim { font-size: 8.5px; opacity: 0.74; font-weight: 500; line-height: 1.2; margin-top: 1px; }
-  .room-label .rl-cta { font-size: 8px; font-weight: 700; color: var(--accent); margin-top: 1px; letter-spacing: 0.03em; opacity: 0.9; }
+  .room-label .rl-cta { display: none; font-size: 8px; font-weight: 700; color: var(--accent); margin-top: 1px; letter-spacing: 0.03em; opacity: 0.9; }
+  .room-label:hover .rl-cta, .room-label.selected .rl-cta { display: block; }
   .room-label.selected .rl-cta { color: #ffe6d3; }
 
   .hotspot-pill {
@@ -107,7 +108,7 @@
   .floor-btn:hover { color: var(--text); background: rgba(31,25,20,0.05); }
   .floor-btn.active { background: var(--text); color: #fff; box-shadow: 0 3px 10px rgba(31,25,20,0.22); }
 
-  .top-actions { display: flex; align-items: center; gap: 3px; padding: 4px; }
+  .top-actions { display: flex; align-items: center; gap: 3px; padding: 4px; flex-shrink: 0; }
   .icon-btn {
     border: none; background: transparent; color: var(--text);
     font-family: inherit; font-size: 11.5px; font-weight: 600;
@@ -133,14 +134,15 @@
     border: 1px solid var(--border); padding: 8px 14px; cursor: pointer;
     font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text);
     display: inline-flex; align-items: center; gap: 6px;
+    white-space: nowrap; flex-shrink: 0;
     transition: all 0.15s;
   }
   .eye-back-btn:hover { background: var(--text); color: #fff; }
   .eye-title-pill {
-    padding: 6px 14px; text-align: center; min-width: 0;
+    padding: 6px 14px; text-align: center; min-width: 0; flex: 1; max-width: 420px; overflow: hidden;
   }
   .eye-title-pill .et-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .eye-title-pill .et-sub { font-size: 9.5px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .eye-title-pill .et-sub { font-size: 9.5px; color: var(--muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* Bottom Bars */
   .bottom-bar {
@@ -357,6 +359,7 @@
   .switch.on::after { transform: translateX(15px); }
 
   .seg { display: grid; gap: 3px; background: rgba(31,25,20,0.06); padding: 3px; border-radius: 9px; }
+  .seg-2 { grid-template-columns: repeat(2, 1fr); }
   .seg-3 { grid-template-columns: repeat(3, 1fr); }
   .seg-4 { grid-template-columns: repeat(4, 1fr); }
   .seg button {
@@ -487,29 +490,88 @@
   }
   body.mood-evening .seg { background: rgba(255, 255, 255, 0.08); }
   body.mood-evening .seg button.active { background: #e6be82; color: #081329; }
-  body.mood-evening .tab-btn.active { color: #e6be82; border-bottom-color: #e6be82; }
-  body.mood-evening .theme-card, body.mood-evening .opt-row, body.mood-evening .palette-card {
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(255, 255, 255, 0.11);
+  body.mood-evening .dtab:hover { background: rgba(255, 255, 255, 0.07); }
+  body.mood-evening .dtab.active { background: rgba(230, 190, 130, 0.18); color: #e6be82; }
+  body.mood-evening .theme-card, body.mood-evening .look-card, body.mood-evening .toggle-row, body.mood-evening .pal-btn, body.mood-evening .tex-chip {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f5f1e9;
   }
-  body.mood-evening .theme-card.active, body.mood-evening .palette-card.active {
-    background: rgba(230, 190, 130, 0.14);
-    border-color: rgba(230, 190, 130, 0.56);
+  body.mood-evening .theme-card:hover, body.mood-evening .look-card:hover, body.mood-evening .pal-btn:hover, body.mood-evening .tex-chip:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(230, 190, 130, 0.42);
   }
-  body.mood-evening .drawer-footer, body.mood-evening .drawer-header {
+  body.mood-evening .theme-card.active, body.mood-evening .pal-btn.active, body.mood-evening .tex-chip.active {
+    background: rgba(230, 190, 130, 0.16);
+    border-color: rgba(230, 190, 130, 0.62);
+  }
+  body.mood-evening .room-select, body.mood-evening .text-inp {
+    background: rgba(6, 15, 33, 0.88);
+    border-color: rgba(230, 190, 130, 0.28);
+    color: #f5f1e9;
+  }
+  body.mood-evening .room-select option, body.mood-evening .room-select optgroup {
+    background: #0a1731; color: #f5f1e9;
+  }
+  body.mood-evening .room-meta {
+    background: rgba(230, 190, 130, 0.12) !important;
+    color: rgba(245, 241, 233, 0.86) !important;
+    border: 1px solid rgba(230, 190, 130, 0.20);
+  }
+  body.mood-evening .room-meta strong { color: #f5f1e9 !important; }
+  body.mood-evening .hint-chip {
+    background: rgba(8, 19, 41, 0.84);
+    border-color: rgba(230, 190, 130, 0.26);
+    color: rgba(245, 241, 233, 0.82);
+  }
+  body.mood-evening .drawer-close {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f5f1e9;
+  }
+  body.mood-evening .drawer-close:hover { background: rgba(230, 190, 130, 0.22); color: #e6be82; }
+  body.mood-evening .drawer-footer {
+    background: rgba(7, 16, 35, 0.94);
     border-color: rgba(255, 255, 255, 0.10);
   }
-  body.mood-evening .action-btn {
-    background: rgba(255, 255, 255, 0.07);
+  body.mood-evening .drawer-header { border-color: rgba(255, 255, 255, 0.10); }
+  body.mood-evening .btn {
+    background: rgba(255, 255, 255, 0.08);
     color: #f5f1e9;
-    border-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.16);
   }
-  body.mood-evening .action-btn.primary {
+  body.mood-evening .btn:hover { background: rgba(255, 255, 255, 0.14); }
+  body.mood-evening .btn-primary {
     background: #e6be82;
     color: #081329;
     border-color: #e6be82;
   }
+  body.mood-evening .btn-primary:hover { background: #f3d29b; }
+  body.mood-evening .switch { background: rgba(255, 255, 255, 0.22); }
+  body.mood-evening .switch.on { background: #e6be82; }
+  body.mood-evening .drawer-body::-webkit-scrollbar-thumb { background: rgba(230, 190, 130, 0.28); }
   body.mood-evening .sheet-handle { background: rgba(255, 255, 255, 0.28); }
+  body.mood-evening .ang-btn.active { background: #e6be82; color: #081329; }
+  body.mood-evening .rs-btn.active { background: #f5f1e9; color: #081329; }
+
+  /* ====== Short Landscape Screens (e.g. 844×390): Full-height right drawer & slim single-row top bar ====== */
+  @media (max-height: 520px) and (min-width: 600px) {
+    .top-bar { flex-wrap: nowrap; top: 8px; left: 8px; right: 8px; gap: 6px; }
+    .brand-pill { order: 1; flex-shrink: 0; }
+    .floor-tabs { order: 2; width: auto; flex: 0 1 auto; }
+    .top-actions { order: 3; flex-shrink: 0; }
+    .sheet-handle { display: none; }
+    .studio-drawer {
+      top: 54px; left: auto; right: 8px; bottom: 8px;
+      width: 300px; max-height: none; border-radius: 16px;
+    }
+    .studio-drawer.collapsed { transform: translateX(calc(100% + 20px)); }
+    .bottom-bar, .eye-bottom-bar { max-width: calc(100vw - 328px); left: 8px; right: auto; justify-content: flex-start; }
+    body.drawer-closed .bottom-bar, body.drawer-closed .eye-bottom-bar { max-width: calc(100vw - 16px); }
+    .room-label { padding: 2.5px 6px; border-radius: 999px; }
+    .room-label .rl-name { font-size: 8.5px; }
+    .room-label .rl-dim { display: none; }
+  }
 
 </style>
 </head>
@@ -3972,13 +4034,26 @@
   }
 
   const tmpVec = new THREE.Vector3();
+  const labelSizeCache = new Map();
+  window.addEventListener('resize', () => labelSizeCache.clear());
   function updateOverlays() {
     const w = window.innerWidth, h = window.innerHeight;
-    // Plan labels
+    // Plan labels with safe viewport clamping + pairwise screen-space de-overlap
     if (state.viewMode === 'eye' || !state.showLabels) {
       labelsLayer.style.display = 'none';
     } else {
       labelsLayer.style.display = 'block';
+      const drawerEl = document.getElementById('studio-drawer');
+      const drawerOpen = drawerEl && !drawerEl.classList.contains('collapsed');
+      const isRightDrawer = drawerOpen && (w > 900 || (h <= 520 && w >= 600));
+      const padL = 8;
+      const padR = isRightDrawer ? ((w > 900 ? 348 : 316)) : 8;
+      const padT = w <= 900 && !(h <= 520 && w >= 600) ? 104 : 62;
+      const padB = (drawerOpen && !isRightDrawer) ? Math.min(h * 0.54, 340) : 58;
+      const minCx = padL, maxCx = Math.max(padL + 60, w - padR);
+      const minCy = padT, maxCy = Math.max(padT + 40, h - padB);
+
+      const placed = [];
       ROOMS.forEach(r => {
         const el = labelEls[r.id];
         const ok = state.floorMode === 'ground' ? r.floor === 'ground'
@@ -3988,10 +4063,54 @@
         tmpVec.set(r.lx, yBase + 3.0, r.lz); tmpVec.project(camera);
         if (tmpVec.z > 1) { el.style.display = 'none'; return; }
         el.style.display = 'block';
-        el.style.left = ((tmpVec.x*0.5+0.5)*w) + 'px';
-        el.style.top  = ((-tmpVec.y*0.5+0.5)*h) + 'px';
-        el.classList.toggle('selected', r.id === state.selectedRoomId);
+        const isSel = r.id === state.selectedRoomId;
+        el.classList.toggle('selected', isSel);
+        const cacheKey = r.id + (isSel ? ':s' : '') + (w <= 900 ? ':m' : '');
+        let sz = labelSizeCache.get(cacheKey);
+        if (!sz) {
+          sz = { lw: Math.max(44, el.offsetWidth), lh: Math.max(18, el.offsetHeight) };
+          labelSizeCache.set(cacheKey, sz);
+        }
+        const x = Math.max(minCx + sz.lw / 2, Math.min(maxCx - sz.lw / 2, (tmpVec.x * 0.5 + 0.5) * w));
+        const y = Math.max(minCy + sz.lh / 2, Math.min(maxCy - sz.lh / 2, (-tmpVec.y * 0.5 + 0.5) * h));
+        placed.push({ el, x, y, lw: sz.lw, lh: sz.lh });
       });
+
+      const gap = 4;
+      for (let iter = 0; iter < 6; iter++) {
+        let moved = false;
+        for (let i = 0; i < placed.length; i++) {
+          for (let j = i + 1; j < placed.length; j++) {
+            const a = placed[i], b = placed[j];
+            const ox = (a.lw + b.lw) / 2 + gap - Math.abs(b.x - a.x);
+            const oy = (a.lh + b.lh) / 2 + gap - Math.abs(b.y - a.y);
+            if (ox > 0 && oy > 0) {
+              moved = true;
+              if (oy <= ox * 1.15) {
+                const push = oy / 2;
+                const dir = a.y <= b.y ? -1 : 1;
+                a.y += dir * push; b.y -= dir * push;
+              } else {
+                const push = ox / 2;
+                const dir = a.x <= b.x ? -1 : 1;
+                a.x += dir * push; b.x -= dir * push;
+              }
+            }
+          }
+        }
+        for (let i = 0; i < placed.length; i++) {
+          const p = placed[i];
+          p.x = Math.max(minCx + p.lw / 2, Math.min(maxCx - p.lw / 2, p.x));
+          p.y = Math.max(minCy + p.lh / 2, Math.min(maxCy - p.lh / 2, p.y));
+        }
+        if (!moved) break;
+      }
+
+      for (let i = 0; i < placed.length; i++) {
+        const p = placed[i];
+        p.el.style.left = p.x.toFixed(1) + 'px';
+        p.el.style.top  = p.y.toFixed(1) + 'px';
+      }
     }
     // Eye-view doorway hotspots
     if (state.viewMode !== 'eye' || !state.showHotspots) {
@@ -4209,7 +4328,14 @@
       facade: { pos: [12.0, 11 + midY*0.4, 72], target: [10.5, midY + 2.5, 22.0] },
     };
     const p = presets[preset] || presets.iso;
-    camAnim = { mode: 'plan', t: 0, fromPos: camera.position.clone(), toPos: new THREE.Vector3(...p.pos), fromTgt: controls.target.clone(), toTgt: new THREE.Vector3(...p.target) };
+    const toTgt = new THREE.Vector3(...p.target);
+    const toPos = new THREE.Vector3(...p.pos);
+    const asp = window.innerWidth / Math.max(1, window.innerHeight);
+    if (asp < 0.95) {
+      const pull = Math.min(1.62, Math.max(1.0, 0.95 / asp * 0.85));
+      toPos.sub(toTgt).multiplyScalar(pull).add(toTgt);
+    }
+    camAnim = { mode: 'plan', t: 0, fromPos: camera.position.clone(), toPos, fromTgt: controls.target.clone(), toTgt };
     document.querySelectorAll('.cam-btn[data-cam]').forEach(b => b.classList.toggle('active', b.dataset.cam === preset));
   }
 
