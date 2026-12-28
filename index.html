@@ -658,18 +658,7 @@
     overflow: hidden;
     perspective: 1600px;
   }
-  /* Seamless vignette framing keeping top bar & bottom edge melted into midnight navy */
-  .dollhouse-stage::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 6;
-    background:
-      linear-gradient(180deg, rgba(6, 15, 36, 0.72) 0%, rgba(6, 15, 36, 0.08) 16%, rgba(6, 15, 36, 0) 68%, rgba(6, 15, 36, 0.66) 100%),
-      radial-gradient(ellipse 96% 90% at 50% 48%, rgba(6, 15, 36, 0) 66%, rgba(6, 15, 36, 0.48) 100%);
-  }
-  /* Explicitly sized 16:9 wrapper (computed in JS) keeps pins & glow spots locked to the render */
+  /* Explicitly sized 16:9 wrapper (computed in JS) keeps pins, glows & vignette locked to the render */
   .dollhouse-frame {
     position: absolute;
     left: 0;
@@ -677,7 +666,6 @@
     width: 100%;
     height: 100%;
     transform-origin: center center;
-    transform-style: preserve-3d;
     transform: rotateX(14deg) translateY(38px) scale(0.92);
     opacity: 0;
     transition: transform 0.9s var(--ease-cine), opacity 0.65s ease;
@@ -696,17 +684,33 @@
     transition: transform 0.58s cubic-bezier(0.55, 0.06, 0.35, 1), opacity 0.48s ease !important;
   }
   .dollhouse-img {
+    position: relative;
+    z-index: 0;
     width: 100%;
     height: 100%;
     display: block;
     object-fit: cover;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 5%, #000 92%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 5%, #000 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 5%, #000 92%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 5%, #000 92%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    mask-composite: intersect;
   }
   #scene-plan.floor-duplex .dollhouse-img {
     -webkit-mask-image: radial-gradient(ellipse 84% 92% at 50% 50%, #000 62%, transparent 100%);
+    -webkit-mask-composite: source-over;
     mask-image: radial-gradient(ellipse 84% 92% at 50% 50%, #000 62%, transparent 100%);
+    mask-composite: add;
+  }
+  /* Seamless vignette inside .dollhouse-frame BELOW #pin-layer (z-index: 8) so dots stay full brightness */
+  .plan-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    background:
+      linear-gradient(180deg, rgba(6, 15, 36, 0.72) 0%, rgba(6, 15, 36, 0.08) 16%, rgba(6, 15, 36, 0) 68%, rgba(6, 15, 36, 0.66) 100%),
+      radial-gradient(ellipse 96% 90% at 50% 48%, rgba(6, 15, 36, 0) 66%, rgba(6, 15, 36, 0.48) 100%);
   }
 
   /* Subtle animated warm ambient lighting overlay (free alive-film sheen) */
@@ -882,15 +886,18 @@
     text-transform: uppercase;
     color: var(--gold);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transform: translateY(10px);
-    transition: opacity 0.3s ease, transform 0.35s var(--ease-cine), background 0.2s ease;
+    transition: opacity 0.3s ease, transform 0.35s var(--ease-cine), background 0.2s ease, visibility 0s linear 0.3s;
   }
   .spec-expand-btn:hover { background: var(--gold); color: var(--navy-deep); }
   #scene-plan.active.card-collapsed .spec-expand-btn {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
     transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.35s var(--ease-cine), background 0.2s ease, visibility 0s linear 0s;
   }
 
   /* Compact Floating Frosted Dark-Navy Residence Card (matches reference editorial panel) */
@@ -913,16 +920,21 @@
     overflow: hidden;
     transform: translate3d(28px, -50%, 0);
     opacity: 0;
-    transition: transform 0.6s var(--ease-cine), opacity 0.45s ease;
+    visibility: hidden;
+    transition: transform 0.6s var(--ease-cine), opacity 0.45s ease, visibility 0s linear 0.45s;
   }
   #scene-plan.active .spec-card {
     transform: translate3d(0, -50%, 0);
     opacity: 1;
+    visibility: visible;
+    transition: transform 0.6s var(--ease-cine), opacity 0.45s ease, visibility 0s linear 0s;
   }
   #scene-plan.active.card-collapsed .spec-card {
     transform: translate3d(36px, -50%, 0);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
+    transition: transform 0.6s var(--ease-cine), opacity 0.45s ease, visibility 0s linear 0.45s;
   }
   .spec-handle {
     display: none;
@@ -1449,6 +1461,7 @@
       border-bottom: none;
       transform: translateY(104%) !important;
       opacity: 0 !important;
+      visibility: hidden;
       pointer-events: none;
       z-index: 50;
       background: var(--navy-card-strong);
@@ -1457,6 +1470,7 @@
     #scene-plan.active .spec-card.open {
       transform: translateY(0) !important;
       opacity: 1 !important;
+      visibility: visible;
       pointer-events: auto;
     }
     .spec-handle { display: block; }
@@ -1568,11 +1582,13 @@
       border-radius: 22px 22px 0 0;
       transform: translateY(104%) !important;
       opacity: 0 !important;
+      visibility: hidden;
       pointer-events: none;
     }
     #scene-plan.active .spec-card.open {
       transform: translateY(0) !important;
       opacity: 1 !important;
+      visibility: visible;
       pointer-events: auto;
     }
     .spec-handle { margin: 6px auto 0; }
@@ -1741,6 +1757,7 @@
         <div class="dollhouse-frame" id="dollhouse-frame">
           <img class="dollhouse-img" id="dollhouse-img" src="./assets/ff_cutaway_wide.jpg" alt="Photorealistic wide First Floor 3D cutaway with twilight society backdrop" />
           <div class="plan-glow-layer" id="plan-glow-layer" aria-hidden="true"></div>
+          <div class="plan-vignette" aria-hidden="true"></div>
           <div class="pin-layer" id="pin-layer"></div>
         </div>
       </div>
@@ -1751,18 +1768,18 @@
       <div class="pc-hint">Hover any glowing dot to preview a space, or click to step inside.</div>
     </div>
 
-    <button class="mobile-spec-toggle" id="btn-mobile-spec" type="button">
+    <button class="mobile-spec-toggle" id="btn-mobile-spec" type="button" aria-expanded="false" aria-controls="spec-card">
       <span id="mobile-spec-label">Rooms &amp; Details</span>
       <span class="cnt" id="mobile-spec-count">6</span>
       <span>▲</span>
     </button>
 
-    <button class="spec-expand-btn" id="btn-spec-expand" type="button" aria-label="Show floor details panel">
+    <button class="spec-expand-btn" id="btn-spec-expand" type="button" aria-expanded="false" aria-controls="spec-card">
       <span id="spec-expand-label">Residence Details</span>
       <span>→</span>
     </button>
 
-    <aside class="spec-card" id="spec-card" aria-label="Floor specifications and rooms">
+    <aside class="spec-card" id="spec-card" aria-label="Floor specifications and rooms" aria-hidden="true">
       <div class="spec-handle"></div>
       <div class="spec-head">
         <div>
@@ -1851,7 +1868,7 @@
         { val: "9'-0\"", lbl: 'Ceiling' },
         { val: '2 BHK', lbl: 'Config' }
       ],
-      note: 'True UP/DN staircase with framed east entrance door. Half-height fluted walnut TV partition aligns flush with G. Toilet — toilet entry is solely from the Kitchen-side washing area, with a backlit oval mirror & console wall facing the Hall. Finalized paint: Thick Cream (#d3c4a6) walls & Crisp Off-White (#f4f1ea) ceiling.',
+      note: 'Wide panoramic view showcases all living spaces side-by-side (see Full G+1 for the stacked vertical UP/DN staircase & wash-side toilet corridor). Backlit oval mirror & marble console face the Hall; G. Toilet is entered strictly from the Kitchen wash side. Finalized paint: Thick Cream (#d3c4a6) walls & Crisp Off-White (#f4f1ea) ceiling.',
       rooms: [
         {
           id: 'ff_hall',
@@ -1915,7 +1932,7 @@
           dim: '6\'6" × 3\'6"',
           sub: 'Kitchen-Side Entry · Brass & Calacatta',
           img: './assets/ff_bath.jpg',
-          x: 54, y: 53, align: 'right',
+          x: 54, y: 53, align: 'left',
           preview: false,
           desc: 'Accessed strictly from the kitchen washing zone (never directly from the Hall). Styled with book-matched Calacatta marble slabs, an arched LED backlit mirror alcove, fluted walnut vanity, brushed brass rain shower, and recessed lit wall niche.',
           swatches: [
@@ -2189,6 +2206,8 @@
     roomId: null,
     specOpenMobile: false,
     specCollapsedDesktop: true,
+    planTransitioning: false,
+    planRevealTimer: null,
     introAutoTimer: null,
     transitionTimer: null,
     tourActive: false,
@@ -2228,6 +2247,9 @@
     specNote: $('spec-note'),
     roomList: $('room-list'),
     btnSwitchFloor: $('btn-switch-floor'),
+    btnMobileSpec: $('btn-mobile-spec'),
+    btnSpecExpand: $('btn-spec-expand'),
+    btnSpecCollapse: $('btn-spec-collapse'),
     mobileSpecLabel: $('mobile-spec-label'),
     mobileSpecCount: $('mobile-spec-count'),
     specExpandLabel: $('spec-expand-label'),
@@ -2263,6 +2285,22 @@
   function clearTimers() {
     if (state.introAutoTimer) { clearTimeout(state.introAutoTimer); state.introAutoTimer = null; }
     if (state.transitionTimer) { clearTimeout(state.transitionTimer); state.transitionTimer = null; }
+    if (state.planRevealTimer) { clearTimeout(state.planRevealTimer); state.planRevealTimer = null; }
+  }
+  const isSheetViewport = () => window.innerWidth <= 900 || window.innerHeight <= 520;
+  function syncCardA11y() {
+    if (!els.specCard) return;
+    const onPlan = state.scene === 'plan';
+    const sheet = isSheetViewport();
+    const visible = onPlan && (sheet ? state.specOpenMobile : !state.specCollapsedDesktop);
+    els.specCard.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    if ('inert' in els.specCard) els.specCard.inert = !visible;
+    if (els.btnSpecExpand) {
+      els.btnSpecExpand.setAttribute('aria-expanded', !sheet && visible ? 'true' : 'false');
+    }
+    if (els.btnMobileSpec) {
+      els.btnMobileSpec.setAttribute('aria-expanded', sheet && visible ? 'true' : 'false');
+    }
   }
 
   function clearTourTimer() {
@@ -2293,15 +2331,20 @@
     }
     if (name !== 'plan') {
       scenes.plan.classList.remove('entering-room');
+      state.planTransitioning = false;
       els.dollhouseFrame.classList.remove('parallaxing');
       els.dollhouseFrame.style.transform = '';
       closeMobileSpec();
     } else {
+      state.planTransitioning = true;
+      if (state.planRevealTimer) clearTimeout(state.planRevealTimer);
+      state.planRevealTimer = setTimeout(() => { state.planTransitioning = false; }, 920);
       els.dollhouseFrame.classList.remove('parallaxing');
       els.dollhouseFrame.style.transform = '';
       fitDollhouse(state.floor);
       requestAnimationFrame(() => fitDollhouse(state.floor));
     }
+    syncCardA11y();
     updateNavHighlight();
   }
 
@@ -2586,10 +2629,12 @@
   function openMobileSpec() {
     state.specOpenMobile = true;
     els.specCard.classList.add('open');
+    syncCardA11y();
   }
   function closeMobileSpec() {
     state.specOpenMobile = false;
     els.specCard.classList.remove('open');
+    syncCardA11y();
   }
 
   /* ====== Auto-Tour (Screen-recordable Reel Mode) ====== */
@@ -2696,7 +2741,7 @@
     if (state.scene === 'facade' && !scenes.facade.classList.contains('zooming-first') && !scenes.facade.classList.contains('zooming-ground')) {
       els.facadeFrame.style.transform = `scale(1.03) translate3d(${(-nx * 1.4).toFixed(2)}%, ${(-ny * 1.1).toFixed(2)}%, 0)`;
     }
-    if (state.scene === 'plan' && !scenes.plan.classList.contains('entering-room')) {
+    if (state.scene === 'plan' && !state.tourActive && !state.planTransitioning && !scenes.plan.classList.contains('entering-room')) {
       els.dollhouseFrame.classList.add('parallaxing');
       const ry = (nx * 3.2).toFixed(2);
       const rx = (-ny * 2.4).toFixed(2);
@@ -2795,10 +2840,14 @@
   bindFloorPick('ground', 'pick-ground', els.zoneGround);
 
   // Plan stage controls (mobile sheet close OR desktop card collapse)
-  const isSheetViewport = () => window.innerWidth <= 900 || window.innerHeight <= 520;
-  function setDesktopCardCollapsed(collapsed) {
+  function setDesktopCardCollapsed(collapsed, moveFocus = false) {
     state.specCollapsedDesktop = collapsed;
     scenes.plan.classList.toggle('card-collapsed', collapsed);
+    syncCardA11y();
+    if (moveFocus) {
+      const next = collapsed ? els.btnSpecExpand : els.btnSpecCollapse;
+      if (next) requestAnimationFrame(() => next.focus());
+    }
   }
   $('btn-back-facade').addEventListener('click', () => { stopTour(); diveToFacade(state.floor); });
   $('btn-switch-floor').addEventListener('click', () => {
@@ -2807,10 +2856,14 @@
   });
   $('btn-mobile-spec').addEventListener('click', () => openMobileSpec());
   $('btn-spec-collapse').addEventListener('click', () => {
-    if (isSheetViewport()) closeMobileSpec();
-    else setDesktopCardCollapsed(true);
+    if (isSheetViewport()) {
+      closeMobileSpec();
+      if (els.btnMobileSpec) requestAnimationFrame(() => els.btnMobileSpec.focus());
+    } else {
+      setDesktopCardCollapsed(true, true);
+    }
   });
-  $('btn-spec-expand').addEventListener('click', () => setDesktopCardCollapsed(false));
+  $('btn-spec-expand').addEventListener('click', () => setDesktopCardCollapsed(false, true));
 
   // Room viewer controls
   $('btn-room-prev').addEventListener('click', () => stepRoom(-1));
@@ -2857,9 +2910,14 @@
 
   /* ====== Init ====== */
   renderPlan('first');
+  syncCardA11y();
   updateNavHighlight();
-  window.addEventListener('resize', () => fitDollhouse(state.floor), { passive: true });
-  window.addEventListener('orientationchange', () => setTimeout(() => fitDollhouse(state.floor), 120), { passive: true });
+  window.addEventListener('resize', () => {
+    if (!isSheetViewport() && state.specOpenMobile) closeMobileSpec();
+    else syncCardA11y();
+    fitDollhouse(state.floor);
+  }, { passive: true });
+  window.addEventListener('orientationchange', () => setTimeout(() => { syncCardA11y(); fitDollhouse(state.floor); }, 120), { passive: true });
   // Start automated aerial -> front facade dive unless reduced motion prefers landing on facade
   if (isReducedMotion()) {
     diveToFacade();
