@@ -60,7 +60,7 @@
       radial-gradient(ellipse 75% 65% at 45% 48%, rgba(20, 44, 92, 0.38) 0%, rgba(9, 21, 46, 0.96) 62%, #050c1b 100%);
   }
 
-  /* ====== Persistent Top Navigation ====== */
+  /* ====== Persistent Top Navigation (Whisper-thin Editorial Bar) ====== */
   .top-nav {
     position: fixed;
     top: 0;
@@ -71,8 +71,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: calc(14px + env(safe-area-inset-top, 0px)) 22px 14px;
-    background: linear-gradient(180deg, rgba(6, 14, 31, 0.80) 0%, rgba(6, 14, 31, 0) 100%);
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 24px 12px;
+    background: linear-gradient(180deg, rgba(4, 10, 24, 0.78) 0%, rgba(4, 10, 24, 0.28) 65%, rgba(4, 10, 24, 0) 100%);
     pointer-events: none;
     transition: opacity 0.5s var(--ease-cine), transform 0.5s var(--ease-cine);
   }
@@ -82,44 +82,44 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
     text-align: left;
-    padding: 6px 12px 6px 6px;
+    padding: 4px 10px 4px 4px;
     border-radius: 999px;
-    background: rgba(8, 19, 41, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(6, 15, 36, 0.26);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     transition: border-color 0.25s ease, background 0.25s ease;
   }
-  .brand:hover { border-color: var(--glass-border-strong); background: rgba(8, 19, 41, 0.72); }
+  .brand:hover { border-color: var(--glass-border-strong); background: rgba(8, 19, 41, 0.64); }
   .brand-monogram {
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     border: 1px solid var(--glass-border-strong);
-    background: linear-gradient(145deg, rgba(230, 190, 130, 0.22), rgba(230, 190, 130, 0.05));
+    background: linear-gradient(145deg, rgba(230, 190, 130, 0.20), rgba(230, 190, 130, 0.04));
     display: grid;
     place-items: center;
     font-family: var(--serif);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--gold);
     letter-spacing: 0.04em;
     flex-shrink: 0;
   }
-  .brand-copy { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-copy { display: flex; flex-direction: column; line-height: 1.1; }
   .brand-name {
-    font-size: 11.5px;
+    font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--white);
     white-space: nowrap;
   }
   .brand-sub {
-    font-size: 9.5px;
-    letter-spacing: 0.08em;
+    font-size: 8.8px;
+    letter-spacing: 0.10em;
     color: var(--muted);
     white-space: nowrap;
     margin-top: 1px;
@@ -128,33 +128,40 @@
   .nav-pills {
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px;
-    border-radius: 999px;
-    background: rgba(8, 19, 41, 0.56);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    gap: 18px;
+    padding: 4px 8px;
   }
   .nav-pill {
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 11px;
+    position: relative;
+    padding: 6px 2px;
+    font-size: 10px;
     font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: rgba(247, 244, 238, 0.62);
     white-space: nowrap;
-    transition: color 0.2s ease, background 0.2s ease;
+    transition: color 0.22s ease;
   }
-  .nav-pill:hover { color: var(--white); background: rgba(255, 255, 255, 0.07); }
+  .nav-pill::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s var(--ease-cine);
+  }
+  .nav-pill:hover { color: var(--white); }
   .nav-pill.active {
-    color: var(--navy-deep);
-    background: var(--white);
+    color: var(--white);
     font-weight: 600;
   }
+  .nav-pill.active::after { transform: scaleX(1); }
 
-  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .nav-actions { display: flex; align-items: center; gap: 7px; }
   .pill-btn {
     display: inline-flex;
     align-items: center;
@@ -626,13 +633,13 @@
     margin-top: 5px;
   }
 
-  /* ====== SCENE 3: 3D CUTAWAY DOLLHOUSE FLOOR PLAN ====== */
+  /* ====== SCENE 3: FULL-BLEED EDITORIAL 3D CUTAWAY ====== */
   #scene-plan {
-    background: #0c172b;
+    background: #060f24;
     transition: opacity 0.85s var(--ease-cine), visibility 0.85s linear, background-color 0.6s ease;
   }
-  #scene-plan.floor-first { background: #0c172b; }
-  #scene-plan.floor-ground { background: #09111d; }
+  #scene-plan.floor-first { background: #060f24; }
+  #scene-plan.floor-ground { background: #060f24; }
   #scene-plan.floor-duplex { background: #081224; }
   .plan-layout {
     position: absolute;
@@ -640,18 +647,29 @@
     overflow: hidden;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    padding: calc(68px + env(safe-area-inset-top, 0px)) 360px calc(24px + env(safe-area-inset-bottom, 0px)) 20px;
-    perspective: 1500px;
+    justify-content: center;
+    padding: 0;
+    perspective: 1600px;
   }
   .dollhouse-stage {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    perspective: 1500px;
+    perspective: 1600px;
   }
-  /* Explicitly sized 16:9 wrapper (computed in JS) avoids iOS Safari grid+aspect-ratio overflow and keeps pins locked */
+  /* Seamless vignette framing keeping top bar & bottom edge melted into midnight navy */
+  .dollhouse-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+    background:
+      linear-gradient(180deg, rgba(6, 15, 36, 0.72) 0%, rgba(6, 15, 36, 0.08) 16%, rgba(6, 15, 36, 0) 68%, rgba(6, 15, 36, 0.66) 100%),
+      radial-gradient(ellipse 96% 90% at 50% 48%, rgba(6, 15, 36, 0) 66%, rgba(6, 15, 36, 0.48) 100%);
+  }
+  /* Explicitly sized 16:9 wrapper (computed in JS) keeps pins & glow spots locked to the render */
   .dollhouse-frame {
     position: absolute;
     left: 0;
@@ -659,19 +677,23 @@
     width: 100%;
     height: 100%;
     transform-origin: center center;
-    transform: rotateX(22deg) translateY(56px) scale(0.86);
+    transform-style: preserve-3d;
+    transform: rotateX(14deg) translateY(38px) scale(0.92);
     opacity: 0;
-    transition: transform 0.95s var(--ease-cine), opacity 0.7s ease;
+    transition: transform 0.9s var(--ease-cine), opacity 0.65s ease;
     will-change: transform, opacity;
   }
   #scene-plan.active .dollhouse-frame {
-    transform: rotateX(0deg) translateY(0) scale(1);
+    transform: rotateX(0deg) rotateY(0deg) translateY(0) scale(1);
     opacity: 1;
   }
+  #scene-plan.active .dollhouse-frame.parallaxing {
+    transition: transform 0.18s ease-out, opacity 0.65s ease;
+  }
   #scene-plan.entering-room .dollhouse-frame {
-    transform: scale(1.38) translateZ(0);
+    transform: scale(1.34) translateZ(0) !important;
     opacity: 0;
-    transition: transform 0.6s cubic-bezier(0.55, 0.06, 0.35, 1), opacity 0.5s ease;
+    transition: transform 0.58s cubic-bezier(0.55, 0.06, 0.35, 1), opacity 0.48s ease !important;
   }
   .dollhouse-img {
     width: 100%;
@@ -679,57 +701,72 @@
     display: block;
     object-fit: cover;
     pointer-events: none;
-    /* Feather image corners seamlessly into matching navy stage */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 5%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 5%, #000 92%, transparent 100%);
+  }
+  #scene-plan.floor-duplex .dollhouse-img {
     -webkit-mask-image: radial-gradient(ellipse 84% 92% at 50% 50%, #000 62%, transparent 100%);
     mask-image: radial-gradient(ellipse 84% 92% at 50% 50%, #000 62%, transparent 100%);
   }
 
-  /* Interactive Room Pins */
+  /* Subtle animated warm ambient lighting overlay (free alive-film sheen) */
+  .plan-glow-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: screen;
+    overflow: hidden;
+  }
+  .ambient-glow {
+    position: absolute;
+    width: 15%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 206, 130, 0.34) 0%, rgba(255, 178, 86, 0.14) 38%, rgba(255, 178, 86, 0) 72%);
+    filter: blur(8px);
+    opacity: 0.48;
+    animation: warmBreathe 4.8s ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+
+  /* Interactive Room Dot Markers (Clean by default; frosted label on hover/focus/sync) */
   .pin-layer {
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 8;
   }
   .room-pin {
     position: absolute;
     transform: translate(-50%, -50%);
     pointer-events: auto;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 4px 10px 4px 4px;
-    border-radius: 999px;
-    background: rgba(6, 14, 31, 0.84);
-    border: 1px solid rgba(230, 190, 130, 0.58);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52);
-    transition: transform 0.25s var(--ease-cine), background 0.2s ease, border-color 0.2s ease;
-    white-space: nowrap;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    overflow: visible;
+    z-index: 2;
   }
-  .room-pin:hover, .room-pin.hovered {
-    transform: translate(-50%, -50%) scale(1.10);
-    background: var(--gold);
-    border-color: var(--gold);
-    color: var(--navy-deep);
-    z-index: 5;
-  }
-  .room-pin:hover .pin-num, .room-pin.hovered .pin-num {
-    background: var(--navy-deep);
-    color: var(--gold);
+  .room-pin:hover, .room-pin:focus-visible, .room-pin.hovered {
+    z-index: 12;
   }
   .pin-num {
     position: relative;
-    width: 22px;
-    height: 22px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
-    background: var(--gold);
-    color: var(--navy-deep);
-    font-size: 10.5px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
+    background: rgba(255, 244, 214, 0.94);
+    border: 1.5px solid rgba(230, 190, 130, 0.95);
+    box-shadow: 0 0 0 3px rgba(6, 15, 36, 0.42), 0 0 14px rgba(242, 198, 122, 0.72);
+    color: transparent;
+    font-size: 0;
+    display: block;
+    transition: transform 0.25s var(--ease-cine), background 0.2s ease, box-shadow 0.2s ease;
   }
   .pin-num::before {
     content: "";
@@ -740,14 +777,53 @@
     height: 100%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    border: 1.5px solid var(--gold);
-    animation: pinRipple 2.4s ease-out infinite;
+    border: 1.25px solid rgba(230, 190, 130, 0.85);
+    animation: pinRipple 2.8s ease-out infinite;
     pointer-events: none;
+  }
+  .room-pin:hover .pin-num,
+  .room-pin:focus-visible .pin-num,
+  .room-pin.hovered .pin-num {
+    transform: scale(1.28);
+    background: var(--gold);
+    box-shadow: 0 0 0 5px rgba(230, 190, 130, 0.24), 0 0 20px rgba(230, 190, 130, 0.95);
+  }
+  .pin-label-pill {
+    position: absolute;
+    left: calc(100% + 2px);
+    top: 50%;
+    transform: translate(-6px, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(6, 14, 31, 0.86);
+    border: 1px solid rgba(230, 190, 130, 0.56);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.24s var(--ease-cine);
+  }
+  .room-pin.align-left .pin-label-pill {
+    left: auto;
+    right: calc(100% + 2px);
+    transform: translate(6px, -50%);
+  }
+  .room-pin:hover .pin-label-pill,
+  .room-pin:focus-visible .pin-label-pill,
+  .room-pin.hovered .pin-label-pill {
+    opacity: 1;
+    transform: translate(0, -50%);
   }
   .pin-label {
     font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
+    color: var(--white);
   }
   .pin-preview-tag {
     font-size: 8.5px;
@@ -759,62 +835,94 @@
     background: rgba(242, 183, 102, 0.22);
     color: var(--amber);
   }
-  .room-pin:hover .pin-preview-tag, .room-pin.hovered .pin-preview-tag {
-    background: rgba(6, 14, 31, 0.16);
-    color: var(--navy-deep);
-  }
-  .room-pin.align-left {
-    flex-direction: row-reverse;
-    padding: 4px 4px 4px 10px;
-  }
 
   /* Subtle Floor Label Floating Bottom-Left on Plan Stage */
   .plan-caption {
     position: absolute;
     left: 24px;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-    z-index: 14;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 16;
     pointer-events: none;
     max-width: 340px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
   }
   .plan-caption .pc-kicker {
-    font-size: 9.5px;
-    letter-spacing: 0.2em;
+    font-size: 9px;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--gold);
     font-weight: 600;
   }
   .plan-caption .pc-hint {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 4px;
-    line-height: 1.4;
+    font-size: 11px;
+    color: rgba(247, 244, 238, 0.74);
+    margin-top: 3px;
+    line-height: 1.35;
   }
 
-  /* Frosted Dark-Navy Architectural Spec Card (Desktop right wing) */
+  /* Compact Reopen Pill when desktop Residence card is collapsed */
+  .spec-expand-btn {
+    position: fixed;
+    right: 22px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 26;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: rgba(7, 17, 38, 0.78);
+    border: 1px solid var(--glass-border-strong);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-lg);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.35s var(--ease-cine), background 0.2s ease;
+  }
+  .spec-expand-btn:hover { background: var(--gold); color: var(--navy-deep); }
+  #scene-plan.active.card-collapsed .spec-expand-btn {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Compact Floating Frosted Dark-Navy Residence Card (matches reference editorial panel) */
   .spec-card {
     position: fixed;
-    top: calc(74px + env(safe-area-inset-top, 0px));
+    top: 50%;
     right: 22px;
-    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
-    width: 326px;
+    bottom: auto;
+    width: 292px;
+    max-height: calc(100dvh - 118px);
     z-index: 25;
     display: flex;
     flex-direction: column;
-    border-radius: 20px;
-    background: var(--navy-card);
-    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    background: rgba(7, 17, 38, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56);
     overflow: hidden;
-    transform: translateX(28px);
+    transform: translate3d(28px, -50%, 0);
     opacity: 0;
-    transition: transform 0.7s var(--ease-cine), opacity 0.55s ease;
+    transition: transform 0.6s var(--ease-cine), opacity 0.45s ease;
   }
   #scene-plan.active .spec-card {
-    transform: translateX(0);
+    transform: translate3d(0, -50%, 0);
     opacity: 1;
+  }
+  #scene-plan.active.card-collapsed .spec-card {
+    transform: translate3d(36px, -50%, 0);
+    opacity: 0;
+    pointer-events: none;
   }
   .spec-handle {
     display: none;
@@ -826,8 +934,8 @@
     flex-shrink: 0;
   }
   .spec-head {
-    padding: 18px 20px 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 15px 16px 11px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -835,122 +943,125 @@
     flex-shrink: 0;
   }
   .spec-kicker {
-    font-size: 9.5px;
+    font-size: 8.8px;
     font-weight: 700;
-    letter-spacing: 0.20em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--gold);
   }
   .spec-title {
     font-family: var(--serif);
-    font-size: 30px;
+    font-size: 27px;
     font-weight: 600;
-    line-height: 1.05;
-    margin-top: 3px;
+    line-height: 1.04;
+    margin-top: 2px;
     color: var(--white);
   }
   .spec-close {
-    display: none;
-    width: 30px;
-    height: 30px;
+    display: grid;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    border: 1px solid var(--glass-border);
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--white);
-    font-size: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--muted);
+    font-size: 15px;
     line-height: 1;
     place-items: center;
     flex-shrink: 0;
+    transition: background 0.2s ease, color 0.2s ease;
   }
-  .spec-close:hover { background: rgba(255, 255, 255, 0.16); }
+  .spec-close:hover { background: rgba(255, 255, 255, 0.16); color: var(--white); }
 
   .spec-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     flex-shrink: 0;
   }
   .stat-cell {
-    padding: 11px 10px;
+    padding: 9px 8px;
     text-align: center;
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
   }
   .stat-cell:last-child { border-right: none; }
   .stat-val {
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--white);
     letter-spacing: 0.02em;
   }
   .stat-lbl {
-    font-size: 8.5px;
+    font-size: 8px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--dim);
-    margin-top: 2px;
+    margin-top: 1px;
   }
 
   .spec-scroll {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 12px 14px;
+    padding: 10px 12px 6px;
     scrollbar-width: thin;
     scrollbar-color: rgba(230, 190, 130, 0.25) transparent;
   }
   .spec-note {
-    font-size: 11.2px;
-    line-height: 1.5;
-    color: var(--muted);
-    padding: 9px 11px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    margin-bottom: 12px;
+    font-size: 10.2px;
+    line-height: 1.44;
+    color: rgba(247, 244, 238, 0.68);
+    padding: 0 4px 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
   .spec-section-lbl {
-    font-size: 9.5px;
+    font-size: 8.5px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--dim);
-    padding: 0 4px 7px;
+    padding: 2px 4px 4px;
   }
-  .room-list { display: flex; flex-direction: column; gap: 6px; }
+  .room-list { display: flex; flex-direction: column; gap: 2px; }
   .room-row {
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    gap: 9px;
+    padding: 6px 6px;
+    border-radius: 9px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     text-align: left;
-    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-cine);
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-cine);
   }
+  .room-row:last-child { border-bottom-color: transparent; }
   .room-row:hover, .room-row.hovered {
     background: rgba(230, 190, 130, 0.12);
-    border-color: var(--glass-border-strong);
-    transform: translateX(3px);
+    border-color: rgba(230, 190, 130, 0.34);
+    transform: translateX(2px);
   }
   .rr-thumb {
-    width: 48px;
-    height: 36px;
-    border-radius: 7px;
+    width: 40px;
+    height: 29px;
+    border-radius: 5px;
     object-fit: cover;
     flex-shrink: 0;
     border: 1px solid rgba(255, 255, 255, 0.14);
   }
   .rr-info { flex: 1; min-width: 0; }
   .rr-name {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11.4px;
+    font-weight: 500;
     color: var(--white);
     display: flex;
     align-items: center;
     gap: 6px;
-    flex-wrap: wrap;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .rr-badge {
     font-size: 8px;
@@ -963,20 +1074,20 @@
     color: var(--amber);
     border: 1px solid rgba(242, 183, 102, 0.35);
   }
-  .rr-dim { font-size: 10.2px; color: var(--muted); margin-top: 2px; }
-  .rr-arrow { font-size: 14px; color: var(--gold); flex-shrink: 0; }
+  .rr-dim { font-size: 9.4px; color: var(--dim); margin-top: 1px; }
+  .rr-arrow { font-size: 13px; color: var(--gold); flex-shrink: 0; opacity: 0.8; }
 
   .spec-foot {
-    padding: 12px 14px 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 9px 12px 11px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     flex-shrink: 0;
-    background: rgba(6, 14, 31, 0.50);
+    background: rgba(4, 10, 24, 0.42);
   }
-  .spec-foot-row { display: flex; gap: 8px; }
-  .spec-foot .pill-btn { flex: 1; justify-content: center; font-size: 10.5px; padding: 9px 10px; }
+  .spec-foot-row { display: flex; gap: 6px; }
+  .spec-foot .pill-btn { flex: 1; justify-content: center; font-size: 9.6px; padding: 7px 9px; letter-spacing: 0.08em; }
 
   .mobile-spec-toggle {
     display: none;
@@ -1244,7 +1355,11 @@
   }
   @keyframes pinRipple {
     0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.85; }
-    100% { transform: translate(-50%, -50%) scale(2.15); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(2.35); opacity: 0; }
+  }
+  @keyframes warmBreathe {
+    0%, 100% { opacity: 0.36; transform: translate(-50%, -50%) scale(0.95); }
+    50% { opacity: 0.62; transform: translate(-50%, -50%) scale(1.08); }
   }
   @keyframes pulseDot {
     0%, 100% { opacity: 1; transform: scale(1); }
@@ -1257,18 +1372,17 @@
 
   /* ====== Reduced Motion ====== */
   @media (prefers-reduced-motion: reduce) {
-    .aerial-bg, .room-hero-img.ken-burns, .pin-num::before, .tour-dot {
+    .aerial-bg, .room-hero-img.ken-burns, .pin-num::before, .tour-dot, .ambient-glow {
       animation: none !important;
     }
-    .scene, .dollhouse-frame, .facade-frame, .spec-card {
+    .scene, .dollhouse-frame, .facade-frame, .spec-card, .pin-label-pill {
       transition-duration: 0.2s !important;
     }
   }
 
   /* ====== Responsive Tablet / Mobile ====== */
   @media (max-width: 1080px) {
-    .plan-layout { padding-right: 330px; }
-    .spec-card { width: 300px; }
+    .spec-card { width: 276px; right: 16px; }
     .nav-pills { display: none; }
   }
 
@@ -1302,13 +1416,17 @@
 
     /* Mobile dollhouse stage unobstructed above caption + bottom sheet pill */
     .plan-layout {
-      padding: calc(60px + env(safe-area-inset-top, 0px)) 6px calc(114px + env(safe-area-inset-bottom, 0px)) 6px;
+      padding: calc(52px + env(safe-area-inset-top, 0px)) 4px calc(106px + env(safe-area-inset-bottom, 0px)) 4px;
     }
-    .room-pin { padding: 2.5px 6px 2.5px 2.5px; gap: 4px; max-width: 152px; }
-    .room-pin.align-left { padding: 2.5px 2.5px 2.5px 6px; }
-    .pin-num { width: 18px; height: 18px; font-size: 9px; }
-    .pin-label { font-size: 8.6px; overflow: hidden; text-overflow: ellipsis; }
-    .pin-preview-tag { display: none; }
+    .room-pin { width: 36px; height: 36px; }
+    .pin-num {
+      width: 7px;
+      height: 7px;
+      border-width: 1px;
+      box-shadow: 0 0 0 2px rgba(6, 15, 36, 0.45), 0 0 8px rgba(242, 198, 122, 0.72);
+    }
+    .pin-label-pill { display: none; }
+    .spec-expand-btn { display: none; }
 
     .plan-caption {
       left: 14px;
@@ -1416,17 +1534,14 @@
     .floor-zone.zone-first { top: 20%; height: 28%; }
     .floor-zone.zone-ground { top: 51%; height: 22%; }
 
-    /* Plan stage: maximize dollhouse height & use crisp numbered circular pins to eliminate overlaps */
+    /* Plan stage: maximize dollhouse height & keep crisp dot pins unobstructed */
     .plan-layout {
-      padding: calc(48px + env(safe-area-inset-top, 0px)) 12px calc(52px + env(safe-area-inset-bottom, 0px)) 12px;
+      padding: calc(44px + env(safe-area-inset-top, 0px)) 10px calc(44px + env(safe-area-inset-bottom, 0px)) 10px;
     }
-    .room-pin, .room-pin.align-left {
-      padding: 2px;
-      border-radius: 50%;
-      gap: 0;
-    }
-    .pin-num { width: 20px; height: 20px; font-size: 9.5px; }
-    .pin-label, .pin-preview-tag { display: none; }
+    .room-pin { width: 32px; height: 32px; }
+    .pin-num { width: 10px; height: 10px; }
+    .pin-label-pill { display: none; }
+    .spec-expand-btn { display: none; }
     .plan-caption {
       left: 14px;
       right: auto;
@@ -1436,13 +1551,30 @@
     }
     .plan-caption .pc-hint { display: none; }
     .mobile-spec-toggle {
+      display: inline-flex;
       bottom: calc(8px + env(safe-area-inset-bottom, 0px));
       padding: 8px 14px;
       font-size: 10.5px;
     }
 
-    /* Mobile bottom sheet spec card: tall enough for smooth scroll and visible footer buttons */
-    .spec-card { max-height: 86dvh; }
+    /* Mobile/short-landscape bottom sheet spec card: tall enough for smooth scroll and visible footer buttons */
+    .spec-card {
+      top: auto;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-height: 86dvh;
+      border-radius: 22px 22px 0 0;
+      transform: translateY(104%) !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+    #scene-plan.active .spec-card.open {
+      transform: translateY(0) !important;
+      opacity: 1 !important;
+      pointer-events: auto;
+    }
     .spec-handle { margin: 6px auto 0; }
     .spec-head { padding: 4px 14px 8px; }
     .spec-title { font-size: 20px; }
@@ -1602,12 +1734,13 @@
     </div>
   </section>
 
-  <!-- SCENE 3: PHOTOREALISTIC 3D CUTAWAY DOLLHOUSE -->
-  <section class="scene" id="scene-plan" aria-label="3D cutaway floor plan">
+  <!-- SCENE 3: PHOTOREALISTIC WIDE 3D CUTAWAY -->
+  <section class="scene card-collapsed" id="scene-plan" aria-label="3D cutaway floor plan">
     <div class="plan-layout">
       <div class="dollhouse-stage" id="dollhouse-stage">
         <div class="dollhouse-frame" id="dollhouse-frame">
-          <img class="dollhouse-img" id="dollhouse-img" src="./assets/ff_plan.jpg" alt="Photorealistic 3D cutaway floor plan" />
+          <img class="dollhouse-img" id="dollhouse-img" src="./assets/ff_cutaway_wide.jpg" alt="Photorealistic wide First Floor 3D cutaway with twilight society backdrop" />
+          <div class="plan-glow-layer" id="plan-glow-layer" aria-hidden="true"></div>
           <div class="pin-layer" id="pin-layer"></div>
         </div>
       </div>
@@ -1615,13 +1748,18 @@
 
     <div class="plan-caption">
       <div class="pc-kicker" id="plan-kicker">First Floor Cutaway · Modern Indian Luxe</div>
-      <div class="pc-hint">Tap any glowing pin on the 3D plan to step inside at eye level.</div>
+      <div class="pc-hint">Hover any glowing dot to preview a space, or click to step inside.</div>
     </div>
 
     <button class="mobile-spec-toggle" id="btn-mobile-spec" type="button">
       <span id="mobile-spec-label">Rooms &amp; Details</span>
       <span class="cnt" id="mobile-spec-count">6</span>
       <span>▲</span>
+    </button>
+
+    <button class="spec-expand-btn" id="btn-spec-expand" type="button" aria-label="Show floor details panel">
+      <span id="spec-expand-label">Residence Details</span>
+      <span>→</span>
     </button>
 
     <aside class="spec-card" id="spec-card" aria-label="Floor specifications and rooms">
@@ -1631,7 +1769,7 @@
           <div class="spec-kicker" id="spec-kicker">Residence A · Level 01</div>
           <h2 class="spec-title" id="spec-title">First Floor</h2>
         </div>
-        <button class="spec-close" id="btn-spec-close" type="button" aria-label="Close floor details">×</button>
+        <button class="spec-close" id="btn-spec-collapse" type="button" title="Hide panel to view full cutaway" aria-label="Hide floor details panel">×</button>
       </div>
 
       <div class="spec-stats" id="spec-stats"></div>
@@ -1704,8 +1842,8 @@
       kicker: 'Residence A · Level 01',
       title: 'First Floor',
       planCaption: 'First Floor Cutaway · Modern Indian Luxe',
-      planImg: './assets/ff_plan.jpg',
-      planAlt: 'Photorealistic First Floor 3D cutaway dollhouse on midnight-navy backdrop',
+      planImg: './assets/ff_cutaway_wide.jpg',
+      planAlt: 'Photorealistic wide low-angle First Floor 3D cutaway with twilight society backdrop',
       otherFloor: 'ground',
       otherLabel: 'Ground Floor →',
       stats: [
@@ -1723,7 +1861,7 @@
           dim: '10\'10½" × 13\'10½"',
           sub: '9\'-0" Ceiling · Fluted Walnut & Thick Cream',
           img: './assets/ff_hall.jpg',
-          x: 60, y: 61, align: 'left',
+          x: 35.5, y: 56, align: 'right',
           preview: false,
           desc: 'Direct renovation of your first-floor site view: dark walnut full-width portal, half-height fluted TV partition replacing the pooja area, aligned slatted mirror & marble console wall on the left, curved cream bouclé seating, and open sightlines into the sage-and-oak kitchen.',
           swatches: [
@@ -1741,7 +1879,7 @@
           dim: '8\'7½" × 11\'7½"',
           sub: 'L-Shaped Sage & Oak · Wash Balcony Left',
           img: './assets/ff_kitchen.jpg',
-          x: 60, y: 36, align: 'left',
+          x: 65, y: 55, align: 'left',
           preview: false,
           desc: 'Designed directly onto your empty kitchen site shell: wash balcony door on the left, sliding grilled window on the right with sink underneath, Master Bed black-granite doorway on the left foreground, hob + matte-black chimney on the solid east wall, sage matte lowers & pale oak uppers.',
           swatches: [
@@ -1759,7 +1897,7 @@
           dim: '9\'0" × 10\'0"',
           sub: 'Oak Wardrobe · Thick Cream & Sage Accent',
           img: './assets/ff_child.jpg',
-          x: 41, y: 74, align: 'right',
+          x: 15, y: 58, align: 'right',
           preview: false,
           desc: 'Serene guest and child bedroom with door aligned beside the staircase wall (preserving the generous front-wall space). Features sliding oak wardrobes, a fluted sage headboard band with botanical art, sheer twilight drapes, and a compact study corner.',
           swatches: [
@@ -1777,7 +1915,7 @@
           dim: '6\'6" × 3\'6"',
           sub: 'Kitchen-Side Entry · Brass & Calacatta',
           img: './assets/ff_bath.jpg',
-          x: 43, y: 42, align: 'right',
+          x: 54, y: 53, align: 'right',
           preview: false,
           desc: 'Accessed strictly from the kitchen washing zone (never directly from the Hall). Styled with book-matched Calacatta marble slabs, an arched LED backlit mirror alcove, fluted walnut vanity, brushed brass rain shower, and recessed lit wall niche.',
           swatches: [
@@ -1795,7 +1933,7 @@
           dim: '11\'7½" × 5\'0"',
           sub: 'Glass Rail · Cedar Soffit Downlights',
           img: './assets/ff_balcony.jpg',
-          x: 59, y: 84, align: 'left',
+          x: 35, y: 73, align: 'right',
           preview: false,
           desc: 'Cantilevered sit-out facing the society street, finished with a warm slatted cedar soffit, recessed amber downlights, frameless dark-trimmed glass railing, textured stone tiles, woven bistro seating, travertine coffee table, and olive/palm planters.',
           swatches: [
@@ -1813,7 +1951,7 @@
           dim: '11\'3" × 10\'0"',
           sub: '9\'-0" Off-White Ceiling · Thick Cream Walls',
           img: './assets/ff_master.jpg',
-          x: 43, y: 26, align: 'right',
+          x: 84, y: 58, align: 'left',
           preview: false,
           desc: 'Dedicated eye-level render in your finalized Thick Cream (#d3c4a6) & Crisp Off-White (#f4f1ea) palette. Features chevron warm oak flooring, sliding oak wardrobe with overhead lofts, ivory bouclé headboard against a fluted Champagne Biscuit wall with brass sconces, oat-beige sheers, rear terrace door, and black-granite east doorway opening toward the planned Kitchen.',
           swatches: [
@@ -1830,8 +1968,8 @@
       kicker: 'Residence B · Level 00',
       title: 'Ground Floor',
       planCaption: 'Ground Floor Cutaway · Extended 10 ft Hall',
-      planImg: './assets/gf_plan.jpg',
-      planAlt: 'Photorealistic Ground Floor 3D cutaway dollhouse with white SUV parking and extended living hall',
+      planImg: './assets/gf_cutaway_wide.jpg',
+      planAlt: 'Photorealistic wide low-angle Ground Floor 3D cutaway with white SUV parking and twilight garden backdrop',
       otherFloor: 'duplex',
       otherLabel: 'Full G+1 →',
       stats: [
@@ -1849,7 +1987,7 @@
           dim: '9\'0" × 14\'4½"',
           sub: '10\'-0" Off-White Ceiling · Thick Cream Walls',
           img: './assets/gf_hall.jpg',
-          x: 63, y: 48, align: 'left',
+          x: 44, y: 58, align: 'right',
           preview: false,
           desc: 'Spacious 10-foot ceiling hall gained by removing the ground floor toilet. Full-height fluted walnut TV wall with cantilevered marble console sits cleanly on the bedroom wall so the walkway straight to the sage-and-oak kitchen stays wide open.',
           swatches: [
@@ -1867,7 +2005,7 @@
           dim: 'L-Shaped · Sage & Oak',
           sub: '10\'-0" Off-White Ceiling · Open Hall Walkway',
           img: './assets/gf_kitchen.jpg',
-          x: 42, y: 35, align: 'right',
+          x: 65, y: 56, align: 'left',
           preview: false,
           desc: 'Eye-level twilight view styled in your finalized Thick Cream (#d3c4a6) walls and Crisp Off-White (#f4f1ea) ceiling. Matte sage-green lower cabinets, pale oak uppers, Calacatta quartz counter, matte-black chimney & hob, under-cabinet LED subway backsplash, and an open unobstructed walkway straight into the extended 10-foot drawing hall.',
           swatches: [
@@ -1885,7 +2023,7 @@
           dim: '11\'3" × 10\'0"',
           sub: '10\'-0" Off-White Ceiling · Thick Cream Walls',
           img: './assets/gf_bed.jpg',
-          x: 49, y: 19, align: 'right',
+          x: 84, y: 60, align: 'left',
           preview: false,
           desc: 'Calm twilight sanctuary tucked behind the TV partition wall: matte Thick Cream (#d3c4a6) walls with slim panelling, Crisp Off-White (#f4f1ea) tray ceiling with 3000K cove glow, lower fluted accent band, brushed-brass sconces, ivory bouclé bed, sliding walnut wardrobe with lofts, and oat-beige sheer curtains.',
           swatches: [
@@ -1903,7 +2041,7 @@
           dim: '20\'3" × 17\'6"',
           sub: 'White Floral CNC Gates · SUV Bay',
           img: './assets/facade.jpg',
-          x: 46, y: 74, align: 'right',
+          x: 21, y: 60, align: 'right',
           action: 'facade',
           preview: false,
           desc: 'Step back out to the illuminated street-level front elevation showcasing the white floral louvered gates, twin murals, planter lighting, and covered SUV bay.',
@@ -2001,6 +2139,29 @@
     }
   };
 
+  /* ====== Subtle Warm Ambient Light Overlays (calibrated to rendered fixtures) ====== */
+  const PLAN_GLOWS = {
+    first: [
+      { x: 48.8, y: 53.5, size: 13, delay: 0.0 },
+      { x: 65.5, y: 50.5, size: 17, delay: 1.1 },
+      { x: 88.5, y: 56.5, size: 13, delay: 2.2 },
+      { x: 11.5, y: 54.0, size: 12, delay: 0.7 },
+      { x: 45.0, y: 42.5, size: 12, delay: 1.8 }
+    ],
+    ground: [
+      { x: 12.0, y: 64.0, size: 14, delay: 0.3 },
+      { x: 38.2, y: 47.0, size: 13, delay: 1.5 },
+      { x: 64.0, y: 51.0, size: 16, delay: 2.4 },
+      { x: 91.5, y: 57.5, size: 13, delay: 0.9 }
+    ],
+    duplex: [
+      { x: 49.0, y: 28.0, size: 14, delay: 0.2 },
+      { x: 56.0, y: 68.0, size: 15, delay: 1.6 }
+    ]
+  };
+  const isReducedMotion = () =>
+    Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
   /* ====== Auto-Tour Reel Sequence ====== */
   const TOUR_STEPS = [
     { kind: 'intro', duration: 2800, label: 'Aerial Twilight Overview' },
@@ -2027,6 +2188,7 @@
     floor: 'first',
     roomId: null,
     specOpenMobile: false,
+    specCollapsedDesktop: true,
     introAutoTimer: null,
     transitionTimer: null,
     tourActive: false,
@@ -2056,6 +2218,7 @@
     dollhouseStage: $('dollhouse-stage'),
     dollhouseFrame: $('dollhouse-frame'),
     dollhouseImg: $('dollhouse-img'),
+    planGlowLayer: $('plan-glow-layer'),
     pinLayer: $('pin-layer'),
     planKicker: $('plan-kicker'),
     specCard: $('spec-card'),
@@ -2067,6 +2230,7 @@
     btnSwitchFloor: $('btn-switch-floor'),
     mobileSpecLabel: $('mobile-spec-label'),
     mobileSpecCount: $('mobile-spec-count'),
+    specExpandLabel: $('spec-expand-label'),
     roomViewport: $('room-viewport'),
     roomParallax: $('room-parallax'),
     roomHeroImg: $('room-hero-img'),
@@ -2129,8 +2293,12 @@
     }
     if (name !== 'plan') {
       scenes.plan.classList.remove('entering-room');
+      els.dollhouseFrame.classList.remove('parallaxing');
+      els.dollhouseFrame.style.transform = '';
       closeMobileSpec();
     } else {
+      els.dollhouseFrame.classList.remove('parallaxing');
+      els.dollhouseFrame.style.transform = '';
       fitDollhouse(state.floor);
       requestAnimationFrame(() => fitDollhouse(state.floor));
     }
@@ -2195,8 +2363,8 @@
   }
 
   const FLOOR_CROP = {
-    first: { cx: 50, cy: 50, wPct: 54, hPct: 90 },
-    ground: { cx: 50, cy: 50, wPct: 68, hPct: 92 },
+    first: { cx: 50, cy: 52, wPct: 94, hPct: 56 },
+    ground: { cx: 50, cy: 52, wPct: 94, hPct: 56 },
     duplex: { cx: 50, cy: 50, wPct: 64, hPct: 92 }
   };
 
@@ -2215,14 +2383,14 @@
     if (sw / sh <= 1.2) {
       // Portrait/narrow screens: zoom frame cleanly around the house footprint so it fills the phone dead-center
       const crop = FLOOR_CROP[floorId] || FLOOR_CROP.first;
-      const byW = (sw * 0.96) / (crop.wPct / 100);
+      const byW = (sw * 0.98) / (crop.wPct / 100);
       const byH = ((sh * 0.94) / (crop.hPct / 100)) * aspect;
       fw = Math.min(byW, byH);
       fh = fw / aspect;
       left = (sw / 2) - (fw * crop.cx / 100);
       top = (sh / 2) - (fh * crop.cy / 100);
     } else {
-      // Landscape/desktop: fit full 16:9 dollhouse neatly inside stage, dead-center
+      // Landscape/desktop: full-bleed 16:9 fit without clipping outer walls
       fw = Math.min(sw, sh * aspect);
       fh = fw / aspect;
       left = (sw - fw) / 2;
@@ -2246,6 +2414,7 @@
     els.specKicker.textContent = floor.kicker;
     els.specTitle.textContent = floor.title;
     els.specNote.textContent = floor.note;
+    if (els.specExpandLabel) els.specExpandLabel.textContent = `${floor.title} · Rooms`;
     fitDollhouse(floorId);
     els.btnSwitchFloor.textContent = floor.otherLabel;
     els.btnSwitchFloor.dataset.targetFloor = floor.otherFloor;
@@ -2260,11 +2429,17 @@
       </div>
     `).join('');
 
+    if (els.planGlowLayer) {
+      els.planGlowLayer.innerHTML = (PLAN_GLOWS[floorId] || []).map((g) => `
+        <span class="ambient-glow" style="left:${g.x}%;top:${g.y}%;width:${g.size}%;animation-delay:${g.delay}s;"></span>
+      `).join('');
+    }
+
     els.pinLayer.innerHTML = '';
     els.roomList.innerHTML = '';
 
     floor.rooms.forEach((room) => {
-      // Dollhouse pin
+      // Minimal glowing dot marker expanding into frosted label pill on hover/focus/sync
       const pin = document.createElement('button');
       pin.type = 'button';
       pin.className = `room-pin${room.align === 'left' ? ' align-left' : ''}`;
@@ -2274,9 +2449,11 @@
       pin.title = `${room.name} (${room.dim})`;
       pin.setAttribute('aria-label', `${room.name} (${room.dim})`);
       pin.innerHTML = `
-        <span class="pin-num">${room.pin}</span>
-        <span class="pin-label">${room.label}</span>
-        ${room.preview ? '<span class="pin-preview-tag">Preview</span>' : ''}
+        <span class="pin-num" aria-hidden="true">${room.pin}</span>
+        <span class="pin-label-pill">
+          <span class="pin-label">${room.label}</span>
+          ${room.preview ? '<span class="pin-preview-tag">Preview</span>' : ''}
+        </span>
       `;
 
       // Side card row
@@ -2369,6 +2546,9 @@
     };
 
     if (state.scene === 'plan' && !immediate) {
+      els.dollhouseFrame.classList.remove('parallaxing');
+      els.dollhouseFrame.style.transform = '';
+      void els.dollhouseFrame.offsetWidth;
       scenes.plan.classList.add('entering-room');
       state.transitionTimer = setTimeout(applyRoom, 380);
     } else {
@@ -2510,16 +2690,30 @@
   let dragDeltaX = 0;
 
   window.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || isReducedMotion()) return;
     const nx = (e.clientX / window.innerWidth) - 0.5;
     const ny = (e.clientY / window.innerHeight) - 0.5;
     if (state.scene === 'facade' && !scenes.facade.classList.contains('zooming-first') && !scenes.facade.classList.contains('zooming-ground')) {
       els.facadeFrame.style.transform = `scale(1.03) translate3d(${(-nx * 1.4).toFixed(2)}%, ${(-ny * 1.1).toFixed(2)}%, 0)`;
     }
+    if (state.scene === 'plan' && !scenes.plan.classList.contains('entering-room')) {
+      els.dollhouseFrame.classList.add('parallaxing');
+      const ry = (nx * 3.2).toFixed(2);
+      const rx = (-ny * 2.4).toFixed(2);
+      const tx = (-nx * 14).toFixed(1);
+      const ty = (-ny * 8).toFixed(1);
+      els.dollhouseFrame.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.015)`;
+    }
     if (state.scene === 'room') {
       els.roomParallax.style.transform = `translate3d(${(-nx * 24).toFixed(1)}px, ${(-ny * 14).toFixed(1)}px, 0)`;
     }
   }, { passive: true });
+  document.addEventListener('mouseleave', () => {
+    if (state.scene === 'plan' && !scenes.plan.classList.contains('entering-room')) {
+      els.dollhouseFrame.classList.remove('parallaxing');
+      els.dollhouseFrame.style.transform = '';
+    }
+  });
 
   els.roomViewport.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button, a')) return;
@@ -2600,14 +2794,23 @@
   bindFloorPick('first', 'pick-first', els.zoneFirst);
   bindFloorPick('ground', 'pick-ground', els.zoneGround);
 
-  // Plan stage controls
+  // Plan stage controls (mobile sheet close OR desktop card collapse)
+  const isSheetViewport = () => window.innerWidth <= 900 || window.innerHeight <= 520;
+  function setDesktopCardCollapsed(collapsed) {
+    state.specCollapsedDesktop = collapsed;
+    scenes.plan.classList.toggle('card-collapsed', collapsed);
+  }
   $('btn-back-facade').addEventListener('click', () => { stopTour(); diveToFacade(state.floor); });
   $('btn-switch-floor').addEventListener('click', () => {
     stopTour();
     revealFloor(els.btnSwitchFloor.dataset.targetFloor || 'ground');
   });
   $('btn-mobile-spec').addEventListener('click', () => openMobileSpec());
-  $('btn-spec-close').addEventListener('click', () => closeMobileSpec());
+  $('btn-spec-collapse').addEventListener('click', () => {
+    if (isSheetViewport()) closeMobileSpec();
+    else setDesktopCardCollapsed(true);
+  });
+  $('btn-spec-expand').addEventListener('click', () => setDesktopCardCollapsed(false));
 
   // Room viewer controls
   $('btn-room-prev').addEventListener('click', () => stepRoom(-1));
@@ -2640,8 +2843,8 @@
     const urls = new Set([
       './assets/aerial.jpg',
       './assets/facade.jpg',
-      './assets/ff_plan.jpg',
-      './assets/gf_plan.jpg',
+      './assets/ff_cutaway_wide.jpg',
+      './assets/gf_cutaway_wide.jpg',
       './assets/duplex_plan.jpg'
     ]);
     Object.values(FLOORS).forEach((f) => f.rooms.forEach((r) => urls.add(r.img)));
@@ -2658,8 +2861,7 @@
   window.addEventListener('resize', () => fitDollhouse(state.floor), { passive: true });
   window.addEventListener('orientationchange', () => setTimeout(() => fitDollhouse(state.floor), 120), { passive: true });
   // Start automated aerial -> front facade dive unless reduced motion prefers landing on facade
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) {
+  if (isReducedMotion()) {
     diveToFacade();
   } else {
     state.introAutoTimer = setTimeout(() => diveToFacade(), 3200);
